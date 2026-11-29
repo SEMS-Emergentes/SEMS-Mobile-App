@@ -6,7 +6,9 @@ import kotlinx.serialization.SerialName
 /** Item of GET /device-consumptions/user/{userId} (backend DeviceConsumptionController, camelCase). */
 @Serializable
 data class ConsumptionDto(
-    @SerialName("device_id") val deviceId: String,
+    // El backend agrega tambien el consumo sin atribuir a ningun equipo, y esa fila llega sin device_id.
+    // Con el campo obligatorio fallaba la lista entera y Monitoreo mostraba un error en vez de los equipos.
+    @SerialName("device_id") val deviceId: String? = null,
     @SerialName("total_kwh") val totalKwh: Double,
     @SerialName("cost_estimate_soles") val costEstimateSoles: Double,
     @SerialName("period_start") val periodStart: String? = null,

@@ -2,7 +2,10 @@ package pe.edu.upc.sems.settings.domain
 
 import java.util.Locale
 
-/** The languages of the app. English is the default (README, CON04); Spanish is the alternative. */
+/**
+ * Idiomas de la app. El espanol es el predeterminado porque los usuarios son comercios peruanos y en las
+ * entrevistas de validacion la interfaz en ingles fue una barrera (H-02); el ingles queda como alternativa.
+ */
 enum class AppLanguage(val tag: String) {
     ENGLISH("en"),
     SPANISH("es"),
@@ -11,7 +14,7 @@ enum class AppLanguage(val tag: String) {
     val locale: Locale get() = Locale.forLanguageTag(tag)
 
     companion object {
-        val DEFAULT = ENGLISH
+        val DEFAULT = SPANISH
 
         fun fromTag(tag: String?): AppLanguage = entries.firstOrNull { it.tag == tag } ?: DEFAULT
     }

@@ -22,6 +22,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -161,7 +162,7 @@ private fun ZoneConsumptionSection(
                         Column(Modifier.weight(1f)) {
                             Text(zone.zoneName, style = MaterialTheme.typography.bodyLarge)
                             Text(
-                                stringResource(R.string.monitoring_meter_count, zone.meterCount),
+                                pluralStringResource(R.plurals.monitoring_meter_count, zone.meterCount, zone.meterCount),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )

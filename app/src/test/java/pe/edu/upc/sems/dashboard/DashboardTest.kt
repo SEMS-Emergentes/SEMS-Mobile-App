@@ -160,6 +160,8 @@ class DashboardTest {
 
     private fun viewModel() = DashboardViewModel(energy, alerts, sessionManager, count)
 
+    private fun haceHoras(horas: Long) = Instant.now().minus(java.time.Duration.ofHours(horas)).toString()
+
     @Test
     fun `without a selected site it asks for one`() = runTest(mainRule.dispatcher) {
         val withoutSite = FakeSessionManager(Session(AuthTokens("jwt", "refresh"), user, selectedSite = null))
@@ -180,10 +182,12 @@ class DashboardTest {
         energy.metersBySiteResult = ApiResult.Success(listOf(meter("meter-1")))
         energy.userRangeResult = ApiResult.Success(
             listOf(
-                reading("2026-11-03T15:00:00Z", kwh = 2.0, cost = 1.0).copy(meterId = "meter-1"),
-                reading("2026-11-03T16:00:00Z", kwh = 3.0, cost = 2.0).copy(meterId = "meter-1"),
+                // El ViewModel mide desde el reloj real: con fechas fijas las lecturas salian de la ventana
+                // del grafico en cuanto pasaban 14 dias y la prueba fallaba sola.
+                reading(haceHoras(5), kwh = 2.0, cost = 1.0).copy(meterId = "meter-1"),
+                reading(haceHoras(4), kwh = 3.0, cost = 2.0).copy(meterId = "meter-1"),
                 // Another site's meter must not count.
-                reading("2026-11-03T17:00:00Z", kwh = 99.0, cost = 99.0).copy(meterId = "meter-9"),
+                reading(haceHoras(3), kwh = 99.0, cost = 99.0).copy(meterId = "meter-9"),
             ),
         )
         alerts.listResult = ApiResult.Success(listOf(alert("a1", severity = AlertSeverity.HIGH), alert("a2")))

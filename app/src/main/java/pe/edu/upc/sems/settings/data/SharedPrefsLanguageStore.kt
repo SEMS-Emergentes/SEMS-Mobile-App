@@ -30,7 +30,7 @@ class SharedPrefsLanguageStore @Inject constructor(
         private const val PREFS = "sems_language"
         private const val KEY = "language"
 
-        /** The saved language, or English when the user never chose one. */
+        /** El idioma guardado, o el predeterminado (espanol) si el usuario nunca eligio uno. */
         fun read(context: Context): AppLanguage =
             AppLanguage.fromTag(context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(KEY, null))
 
