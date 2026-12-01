@@ -1,0 +1,693 @@
+<resources>
+    <string name="app_name">SEMS</string>
+
+    <!-- Bottom navigation (same names as the web app's AppSidebar.vue) -->
+    <string name="nav_dashboard">Dashboard</string>
+    <string name="nav_monitoring">Monitoring</string>
+    <string name="nav_alerts">Alerts</string>
+    <string name="nav_analytics">Analytics</string>
+
+    <!-- Navigation drawer (same names as the web app) -->
+    <string name="nav_devices">Devices</string>
+    <string name="nav_reports">PDF reports</string>
+    <string name="nav_subscription">Subscription</string>
+    <string name="nav_sites">Sites</string>
+    <string name="nav_settings">Settings</string>
+    <string name="nav_logout">Sign out</string>
+    <string name="drawer_no_organization">No organization</string>
+
+    <!-- Account roles (IAM, same labels as the web app's SettingsView.vue) -->
+    <string name="role_admin">Administrator</string>
+    <string name="role_staff">Establishment staff</string>
+
+    <!-- Membership roles (same labels as the web app's MembersCard.vue) -->
+    <string name="membership_role_org_admin">Administrator</string>
+    <string name="membership_role_supervisor">Supervisor</string>
+    <string name="membership_role_operator">Operator</string>
+    <string name="membership_role_unknown">Member</string>
+
+    <!-- Top app bar -->
+    <string name="action_open_menu">Open menu</string>
+    <string name="action_back">Back</string>
+    <string name="action_retry">Try again</string>
+    <string name="action_edit">Edit</string>
+    <string name="action_save">Save</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="answer_yes">Yes</string>
+    <string name="answer_no">No</string>
+    <string name="value_not_set">—</string>
+    <string name="action_close">Close</string>
+
+    <!-- Common states -->
+    <string name="loading">Loading…</string>
+
+    <!-- Session -->
+    <string name="session_expired">Your session expired. Sign in again.</string>
+
+    <!-- Form validation -->
+    <string name="field_error_required">This field is required.</string>
+    <string name="field_error_invalid_email">Enter a valid email.</string>
+    <string name="field_error_password_too_short">Use at least 6 characters.</string>
+    <string name="field_error_reset_password_too_short">Use at least 8 characters.</string>
+    <string name="field_error_passwords_do_not_match">The passwords do not match.</string>
+    <string name="field_error_invalid_reset_link">Paste the full link from the email.</string>
+    <string name="field_error_terms_required">You must accept the terms to create your account.</string>
+
+    <!-- Login (M00, M01) -->
+    <string name="login_heading">Sign in</string>
+    <string name="login_subtitle">Track the consumption and cost of your sites from your phone.</string>
+    <string name="login_email_label">Email</string>
+    <string name="login_password_label">Password</string>
+    <string name="login_show_password">Show password</string>
+    <string name="login_hide_password">Hide password</string>
+    <string name="login_forgot_password">Forgot your password?</string>
+    <string name="login_submit">Sign in</string>
+    <string name="connecting">Connecting…</string>
+    <string name="login_no_account">Don\'t have an account?</string>
+    <string name="login_create_account">Create account</string>
+    <string name="login_footer">Energix · SEMS v%1$s</string>
+    <string name="login_error_credentials_title">Wrong email or password</string>
+    <string name="login_error_credentials_body">Check your details or reset your password.</string>
+    <string name="login_error_no_connection_title">No connection</string>
+    <string name="login_error_no_connection_body">Check your internet connection and try again.</string>
+    <string name="login_error_timeout_title">The server is waking up</string>
+    <string name="login_error_timeout_body">The first connection can take up to a minute. Try again.</string>
+    <string name="login_error_generic_title">We could not sign you in</string>
+    <string name="login_error_generic_body">Try again in a few moments.</string>
+    <string name="login_error_not_verified_title">Verify your account</string>
+    <string name="login_error_not_verified_body">We sent a code to your email. Enter it to activate your account.</string>
+    <string name="login_enter_code">Enter code</string>
+
+    <!-- Register (M02, without the RUC: it is asked in "Getting started") -->
+    <string name="register_title">Create account</string>
+    <string name="register_subtitle">Register your organization to start measuring the consumption of your sites.</string>
+    <string name="register_full_name_label">Full name</string>
+    <string name="register_password_hint">At least 6 characters.</string>
+    <string name="register_terms">I accept the terms and the privacy policy</string>
+    <string name="register_submit">Create account</string>
+    <string name="register_have_account">Already have an account?</string>
+    <string name="register_login">Sign in</string>
+    <string name="register_error_email_taken_title">That email already has an account</string>
+    <string name="register_error_email_taken_body">Sign in or reset your password.</string>
+    <string name="register_error_generic_title">We could not create your account</string>
+
+    <!-- Verify account (fallback flow) and M29 -->
+    <string name="verify_title">Verify your account</string>
+    <string name="verify_body">We sent a code to %1$s. Enter it to activate your account.</string>
+    <string name="verify_body_no_email">We sent a code to your email. Enter it to activate your account.</string>
+    <string name="verify_code_label">Verification code</string>
+    <string name="verify_submit">Verify</string>
+    <string name="verify_error_invalid_title">The code is not valid</string>
+    <string name="verify_error_invalid_body">Check that it is complete, or get a new one by signing in again.</string>
+    <string name="verify_error_generic_title">We could not verify your account</string>
+    <string name="verified_title">Account verified!</string>
+    <string name="verified_body">We confirmed your email %1$s. Now register your first site to start measuring.</string>
+    <string name="verified_tip">Have your electricity bill at hand: you need the contracted power and the tariff category.</string>
+    <string name="verified_continue">Continue</string>
+
+    <!-- Forgot password (M03) -->
+    <string name="forgot_title">Reset your password</string>
+    <string name="forgot_body">Enter the email of your account and we will send you a link to create a new password.</string>
+    <string name="forgot_submit">Send link</string>
+    <string name="forgot_back_to_login">Back to sign in</string>
+    <string name="password_error_generic_title">We could not complete the request</string>
+
+    <!-- Link sent (M04). The backend link expires in 1 hour (the Figma said 30 minutes). -->
+    <string name="link_sent_title">Check your email</string>
+    <string name="link_sent_body">We sent a link to %1$s. It expires in 1 hour.</string>
+    <string name="link_sent_spam_tip">Can\'t find it? Check your spam or promotions folder.</string>
+    <string name="link_sent_resend">Resend link</string>
+    <string name="link_sent_resend_countdown">Resend link (%1$s)</string>
+    <string name="link_sent_resent">We sent you a new link.</string>
+    <string name="link_sent_have_link">I already have the link</string>
+
+    <!-- Reset password (M30). The backend requires 8 characters here (sign-up requires 6). -->
+    <string name="reset_title">Create a new password</string>
+    <string name="reset_body">For %1$s. The link expires in 1 hour.</string>
+    <string name="reset_body_no_email">The link in the email expires in 1 hour.</string>
+    <string name="reset_link_label">Link from the email</string>
+    <string name="reset_link_hint">Copy the link from the email and paste it here.</string>
+    <string name="reset_new_password_label">New password</string>
+    <string name="reset_confirm_password_label">Confirm password</string>
+    <string name="reset_rule_min_length">%1$d characters or more</string>
+    <string name="reset_rule_match">Both passwords match</string>
+    <string name="reset_rule_met">Met</string>
+    <string name="reset_rule_not_met">Pending</string>
+    <string name="reset_submit">Save password</string>
+    <string name="reset_error_invalid_link_title">The link is not valid or has expired</string>
+    <string name="reset_error_invalid_link_body">Request a new link from \"Forgot your password?\".</string>
+    <string name="reset_success">Password updated. Sign in with your new password.</string>
+
+    <!-- Common form texts -->
+    <string name="form_optional">Optional</string>
+    <string name="form_error_generic_title">The operation could not be completed</string>
+    <string name="form_error_generic_body">Check your connection and try again.</string>
+    <string name="form_error_forbidden_title">No permission</string>
+    <string name="form_error_forbidden_body">Your role does not allow this operation.</string>
+    <string name="field_error_invalid_number">Enter a valid number.</string>
+    <string name="field_error_must_be_positive">It must be greater than zero.</string>
+
+    <!-- Getting started (web: GettingStartedCard.vue) -->
+    <string name="getting_started_title">Getting started</string>
+    <string name="getting_started_progress">%1$d/%2$d</string>
+    <string name="getting_started_subtitle">Your dashboard fills up as you complete these steps.</string>
+    <string name="getting_started_company_title">Register your organization</string>
+    <string name="getting_started_company_detail">Legal name and RUC: they identify your bills.</string>
+    <string name="getting_started_site_title">Add your first site</string>
+    <string name="getting_started_site_detail">The tariff and the contracted power belong to the site, not to the organization.</string>
+    <string name="getting_started_site_ask_admin">Ask your organization\'s administrator to add the first site.</string>
+    <string name="getting_started_step_done">Completed</string>
+    <string name="getting_started_load_failed">Your sites could not be loaded.</string>
+
+    <!-- Organization (web: SitesView.vue) -->
+    <string name="org_register_title">Register your organization</string>
+    <string name="org_legal_name_label">Legal name</string>
+    <string name="org_legal_name_placeholder">E.g.: Comercial Los Andes S.A.C.</string>
+    <string name="org_trade_name_label">Trade name</string>
+    <string name="org_trade_name_placeholder">E.g.: Market Los Andes</string>
+    <string name="org_ruc_label">RUC</string>
+    <string name="org_ruc_hint">The RUC has 11 digits.</string>
+    <string name="org_business_type_label">Type of establishment</string>
+    <string name="org_register_submit">Register organization</string>
+    <string name="org_error_ruc_taken_title">That RUC is already registered</string>
+    <string name="org_error_ruc_taken_body">Check the RUC: it may already be used by another organization.</string>
+
+    <!-- Business types (web: SitesView.vue) -->
+    <string name="business_type_supermarket">Supermarket</string>
+    <string name="business_type_convenience_store">Convenience store</string>
+    <string name="business_type_department_store">Department store</string>
+    <string name="business_type_restaurant">Restaurant</string>
+    <string name="business_type_warehouse">Warehouse</string>
+    <string name="business_type_other">Other</string>
+
+    <!-- Site form (web: SiteModal.vue) -->
+    <string name="site_new_title">New site</string>
+    <string name="site_code_label">Site code</string>
+    <string name="site_code_placeholder">E.g.: LIM-001</string>
+    <string name="site_code_hint">It identifies the site and cannot be changed later.</string>
+    <string name="site_name_label">Name</string>
+    <string name="site_name_placeholder">E.g.: Miraflores</string>
+    <string name="site_address_label">Address</string>
+    <string name="site_address_placeholder">E.g.: Av. Larco 345</string>
+    <string name="site_district_label">District</string>
+    <string name="site_floor_area_label">Area (m²)</string>
+    <string name="site_floor_area_placeholder">E.g.: 620</string>
+    <string name="site_contracted_power_label">Contracted power (kW)</string>
+    <string name="site_contracted_power_placeholder">E.g.: 95</string>
+    <string name="site_tariff_label">Tariff category</string>
+    <string name="site_tariff_hint">It appears on your electricity bill.</string>
+    <string name="site_excludes_sundays_label">Sundays do not count as peak hours</string>
+    <string name="site_excludes_sundays_hint">Only if your utility granted it.</string>
+    <string name="site_create_submit">Create site</string>
+    <string name="site_error_code_taken_title">That code already exists</string>
+    <string name="site_error_code_taken_body">Another site of your organization already uses that code. Choose a different one.</string>
+
+    <!-- Tariff categories (web: SiteModal.vue) -->
+    <string name="tariff_bt5b">BT5B — low voltage, no power charge</string>
+    <string name="tariff_bt3">BT3 — low voltage with power charge</string>
+    <string name="tariff_bt4">BT4 — low voltage with power charge</string>
+    <string name="tariff_mt2">MT2 — medium voltage with power charge</string>
+    <string name="tariff_mt3">MT3 — medium voltage with power charge</string>
+    <string name="tariff_unknown">Unknown category</string>
+
+    <!-- Zone types (web: SitesView.vue) -->
+    <string name="zone_type_sales_floor">Sales floor</string>
+    <string name="zone_type_cold_storage">Cold storage</string>
+    <string name="zone_type_warehouse">Warehouse</string>
+    <string name="zone_type_kitchen">Kitchen</string>
+    <string name="zone_type_offices">Offices</string>
+    <string name="zone_type_hvac">HVAC</string>
+    <string name="zone_type_parking">Parking</string>
+    <string name="zone_type_other">Other</string>
+
+    <!-- Site selector (active site under the title of the main screens) -->
+    <string name="site_selector_title">Choose site</string>
+    <string name="site_selector_change_description">Active site: %1$s. Change site</string>
+    <string name="site_selector_fixed_description">Active site: %1$s</string>
+
+    <!-- Members (web: MembersCard.vue), inside "Sites", ORG_ADMIN only -->
+    <string name="members_title">Who has access</string>
+    <string name="members_grant">Give access</string>
+    <string name="members_empty">Nobody else has access yet.</string>
+    <string name="members_load_error">Who has access could not be loaded.</string>
+    <string name="members_deleted_account">(deleted account)</string>
+    <string name="members_whole_organization">Whole organization</string>
+    <string name="members_you">You</string>
+    <string name="members_this_person">this person</string>
+    <string name="members_revoke">Remove access</string>
+    <string name="members_revoke_message">Remove the access of %1$s?</string>
+    <string name="members_revoke_confirm">Remove</string>
+    <string name="members_email_label">Person\'s email</string>
+    <string name="members_email_placeholder">colleague@company.pe</string>
+    <string name="members_role_label">Role</string>
+    <string name="members_role_admin_desc">Runs the whole organization.</string>
+    <string name="members_role_supervisor_desc">In charge of one specific site.</string>
+    <string name="members_role_operator_desc">Views and operates day to day.</string>
+    <string name="members_site_required_label">Site in charge</string>
+    <string name="members_site_optional_label">Site (optional)</string>
+    <string name="members_site_pick">Choose a site</string>
+    <string name="members_supervisor_no_sites">A supervisor has to be in charge of a site, and you have not registered any yet.</string>
+    <string name="members_error_invalid_email">Enter a valid email.</string>
+    <string name="members_error_site_required">Choose the site they will be in charge of.</string>
+    <string name="members_error_not_found_title">That email has no account</string>
+    <string name="members_error_not_found_body">Nobody is registered with that email. The person has to create their account first.</string>
+    <string name="members_error_last_admin_title">Access could not be removed</string>
+    <string name="members_error_last_admin_body">The organization cannot be left without an administrator.</string>
+
+    <!-- Plan limit when creating a site (409). Adapted from the web's device limit, DevicesView.vue. -->
+    <string name="site_error_plan_limit_title">Your plan limit</string>
+    <plurals name="site_error_plan_limit_body">
+        <item quantity="one">You reached the limit of %1$d site of your %2$s plan. Upgrade your plan to add more.</item>
+        <item quantity="other">You reached the limit of %1$d sites of your %2$s plan. Upgrade your plan to add more.</item>
+    </plurals>
+    <string name="site_error_plan_limit_body_generic">A limit of your plan was reached. Check its limits before trying again.</string>
+
+    <!-- Sites (web: SitesView.vue, Figma M27) -->
+    <string name="sites_section_title">My sites</string>
+    <string name="sites_empty_admin">You have no sites yet. Add the first one with \"New site\".</string>
+    <string name="sites_active_badge">Active site</string>
+    <string name="sites_contracted_power_chip">%1$s contracted</string>
+    <string name="sites_tariff_chip">Tariff %1$s</string>
+    <plurals name="sites_count">
+        <item quantity="one">%1$d site</item>
+        <item quantity="other">%1$d sites</item>
+    </plurals>
+    <string name="org_summary">RUC %1$s · %2$s · %3$s</string>
+    <string name="org_edit_title">Edit organization</string>
+    <string name="org_ruc_locked">The RUC cannot be changed.</string>
+
+    <!-- Site detail (Figma M28, web: SitesView.vue) -->
+    <string name="site_edit_title">Edit site</string>
+    <string name="site_supply_title">Supply</string>
+    <string name="site_contracted_power_row">Contracted power</string>
+    <string name="site_tariff_row">Tariff category</string>
+    <string name="site_power_charge_row">Power charge</string>
+    <string name="site_floor_area_row">Area</string>
+    <string name="site_sundays_row">Sundays in peak hours</string>
+    <string name="site_sundays_included">They count</string>
+    <string name="site_sundays_excluded">They do not count</string>
+    <string name="site_zones_title">Zones of the site</string>
+    <string name="site_zones_empty">No zones. Split the site to know where energy is used.</string>
+    <string name="site_add_zone">Add zone</string>
+    <string name="site_archive_title">Archive site</string>
+    <string name="site_archive_message">Archive the site \"%1$s\"? It will stop appearing, and its devices will be left without a site.</string>
+    <string name="site_archive_confirm">Archive</string>
+
+    <!-- Zones (web: SitesView.vue) -->
+    <string name="zone_new_title">New zone</string>
+    <string name="zone_edit_title">Edit zone</string>
+    <string name="zone_name_label">Name</string>
+    <string name="zone_name_placeholder">E.g.: Cold storage</string>
+    <string name="zone_type_label">Type</string>
+    <string name="zone_off_hours_label">Operates outside business hours</string>
+    <string name="zone_off_hours_badge">Operates off hours</string>
+    <string name="zone_archive">Archive zone</string>
+    <string name="zone_error_name_taken_title">That zone already exists</string>
+    <string name="zone_error_name_taken_body">Another zone of this site already has that name.</string>
+
+    <!-- Devices: Devices tab (Figma M07, web: DevicesView.vue) -->
+    <string name="devices_summary">%1$s · %2$s</string>
+    <plurals name="devices_count">
+        <item quantity="one">%1$d device</item>
+        <item quantity="other">%1$d devices</item>
+    </plurals>
+    <string name="devices_empty">You have no registered devices yet.</string>
+    <string name="devices_kwh_today">%1$s today</string>
+    <string name="devices_no_reading">—</string>
+    <string name="device_status_on">On</string>
+    <string name="device_status_no_signal">No signal</string>
+    <string name="device_status_off">Off</string>
+    <string name="devices_add">Add device</string>
+
+    <!-- Devices: add / edit form (web: DeviceModal.vue). Only fields the backend stores. -->
+    <string name="device_new_title">Add device</string>
+    <string name="device_edit_title">Edit device</string>
+    <string name="device_form_intro">Register a device of your site to follow its consumption.</string>
+    <string name="device_no_sites">To add a device you first need a site. Create it in the Sites section.</string>
+    <string name="device_name_label">Device name</string>
+    <string name="device_name_placeholder">E.g.: Cold storage units</string>
+    <string name="device_site_label">Site</string>
+    <string name="device_site_locked">A device does not change site.</string>
+    <string name="device_zone_label">Zone</string>
+    <string name="device_zone_unassigned">Unassigned</string>
+    <string name="device_zone_none_available">This site has no zones yet</string>
+    <string name="device_type_label">Type</string>
+    <string name="device_connection_label">Connection</string>
+    <string name="device_connection_wifi">Wi-Fi</string>
+    <string name="device_connection_bluetooth">Bluetooth</string>
+    <string name="device_brand_label">Brand</string>
+    <string name="device_brand_placeholder">E.g.: Carrier</string>
+    <string name="device_model_label">Model</string>
+    <string name="device_model_placeholder">E.g.: EM100</string>
+    <string name="device_code_label">External code</string>
+    <string name="device_code_placeholder">E.g.: MED-001</string>
+    <string name="device_code_hint">It identifies the device and cannot be changed later.</string>
+    <string name="device_code_locked">The external code cannot be changed.</string>
+    <string name="device_create_submit">Add device</string>
+    <string name="device_error_code_taken_title">That code already exists</string>
+    <string name="device_error_code_taken_body">Another device already uses that external code. Use a different one.</string>
+    <string name="device_delete">Delete device</string>
+    <string name="device_delete_message">“%1$s” will be deleted and will stop appearing in your list. Do you want to continue?</string>
+    <string name="device_delete_confirm">Delete</string>
+    <string name="device_type_legacy">Legacy type (review)</string>
+    <string name="device_type_air_conditioner">Air conditioner</string>
+    <string name="device_type_refrigerator">Refrigerator</string>
+    <string name="device_type_water_heater">Water heater</string>
+    <string name="device_type_tv">Television</string>
+    <string name="device_type_washing_machine">Washing machine</string>
+    <string name="device_type_microwave">Microwave</string>
+    <string name="device_type_thermostat">Thermostat</string>
+    <string name="device_type_sensor">Sensor</string>
+    <string name="device_type_smart_plug">Smart plug</string>
+    <string name="device_type_mobile">Mobile</string>
+
+    <!-- Energy meters and monitoring (M08–M13) -->
+    <string name="meters_empty">You have no linked meters yet.</string>
+    <string name="meters_empty_detail">Link one to receive its readings.</string>
+    <string name="meters_filters_empty">No meters match these filters.</string>
+    <string name="meters_filters_empty_detail">Change the selected zone or status.</string>
+    <string name="meters_filter_zone">Filter by zone</string>
+    <string name="meters_filter_all_zones">All zones</string>
+    <string name="meters_filter_all_statuses">All</string>
+    <string name="meter_status_active">Active</string>
+    <string name="meter_status_inactive">Inactive</string>
+    <string name="meter_status_maintenance">Under maintenance</string>
+    <string name="meter_status_error">With error</string>
+    <string name="meter_status_unknown">Status not available</string>
+    <string name="meter_no_reading">No readings available</string>
+    <string name="meter_reading_error">The latest reading could not be loaded.</string>
+    <string name="meter_history_open">View history</string>
+    <string name="meter_history_title">Meter history</string>
+    <string name="meter_history_empty">There are no readings from this meter in the period.</string>
+    <string name="meter_history_power">Power: %1$s</string>
+    <string name="meter_history_energy">Energy: %1$s</string>
+    <string name="meter_history_no_value">Reading without a power or energy value.</string>
+    <string name="meter_last_power">Latest power: %1$s</string>
+    <string name="meter_last_update">Updated: %1$s</string>
+    <string name="meter_no_zone_short">No zone</string>
+    <string name="meter_zone_unavailable">Zone not available</string>
+    <string name="meter_change_zone">Change zone</string>
+    <string name="meter_last_energy">Latest energy: %1$s</string>
+    <string name="meter_unlink">Unlink meter</string>
+    <string name="meter_unlink_message">The meter will stop sending readings to this site.</string>
+    <string name="meter_unlink_confirm">Unlink</string>
+    <string name="meter_scan_title">Scan QR</string>
+    <string name="meter_camera_explanation">Allow the camera to read the meter\'s QR code.</string>
+    <string name="meter_camera_permission">Allow camera</string>
+    <string name="meter_enter_manually">Enter serial number manually</string>
+    <string name="meter_link_title">Link meter</string>
+    <string name="meter_link_intro">Link the IoT meter to a site. You can assign it a zone if it applies.</string>
+    <string name="meter_serial_label">Meter serial number</string>
+    <string name="meter_model_label">Model (optional)</string>
+    <string name="meter_site_label">Site</string>
+    <string name="meter_zone_label">Zone</string>
+    <string name="meter_no_zone_option">No zone (optional)</string>
+    <string name="meter_no_sites">You need access to a site to link a meter.</string>
+    <string name="meter_invalid_serial">Enter a valid serial number (letters, numbers, period, hyphen, underscore or colon).</string>
+    <string name="meter_link_submit">Link meter</string>
+    <string name="meter_link_error_title">The meter could not be linked</string>
+    <string name="meter_link_error_body">Check the connection and try again.</string>
+    <string name="monitoring_detail_title">Consumption detail</string>
+    <string name="monitoring_meters_title">Meters of the site</string>
+    <string name="monitoring_meters_description">IoT meters linked to the site and, optionally, to a zone.</string>
+    <string name="monitoring_select_site">Select a site to see its monitoring.</string>
+    <string name="monitoring_by_zone">Consumption by zone</string>
+    <string name="monitoring_days">%1$d days</string>
+    <string name="monitoring_zone_empty">There is no measured consumption in this period.</string>
+    <string name="monitoring_period_total">Consumption of the period: %1$s</string>
+    <plurals name="monitoring_meter_count">
+        <item quantity="one">%1$d meter</item>
+        <item quantity="other">%1$d meters</item>
+    </plurals>
+    <string name="monitoring_equipment_with_readings">Devices with attributed readings</string>
+    <string name="monitoring_equipment_explanation">Devices that have readings of their own appear here.</string>
+    <string name="monitoring_equipment_empty">There are no readings of devices of their own at this site yet.</string>
+    <string name="monitoring_reading_error">The reading could not be loaded.</string>
+    <string name="dashboard_select_site">Select a site to see its energy summary.</string>
+    <string name="dashboard_consumption">Consumption</string>
+    <string name="dashboard_subtitle">Summary of the last 30 days</string>
+    <string name="dashboard_card_cost">Energy cost</string>
+    <string name="dashboard_cost_chip">Energy only · 30 days</string>
+    <string name="dashboard_energy_period">Last 30 days</string>
+    <string name="dashboard_energy_change">%1$s vs. the previous 30 days</string>
+    <string name="dashboard_card_demand">Maximum demand</string>
+    <string name="dashboard_demand_share">%1$s %% of %2$s</string>
+    <string name="dashboard_card_extra_spend">Extra spend this fortnight</string>
+    <string name="dashboard_spend_more">%1$s %% more than the previous fortnight</string>
+    <string name="dashboard_spend_less">%1$s %% less than the previous fortnight</string>
+    <string name="dashboard_saving_help">Compares what you spent in the last 15 days with the 15 before. A negative saving means you spent more: check which device went up in Monitoring.</string>
+    <string name="dashboard_demand_help">Contracted power is the most your supply can draw at once; it is on your bill. The power charge is billed every month on the highest peak, even if it lasted a few minutes, and anything above the contracted power is charged at a penalty rate.</string>
+    <string name="dashboard_help_open">What does %1$s mean?</string>
+    <string name="dashboard_help_close">Got it</string>
+    <string name="dashboard_card_saving">Fortnight saving</string>
+    <string name="dashboard_saving_vs">%1$s vs. the previous fortnight</string>
+    <string name="dashboard_saving_none">No history to compare yet</string>
+    <string name="dashboard_chart_title">Daily consumption</string>
+    <string name="dashboard_chart_badge">Last 14 days</string>
+    <string name="dashboard_chart_empty">There are no readings yet. Link a meter in Monitoring and the daily consumption will appear here.</string>
+    <string name="dashboard_alerts_title">Pending alerts</string>
+    <string name="dashboard_alerts_all">See all</string>
+    <string name="dashboard_alerts_none">You have no pending alerts.</string>
+    <string name="dashboard_alerts_error">The alerts could not be loaded.</string>
+    <string name="dashboard_no_meters_title">Start measuring your site</string>
+    <string name="dashboard_no_meters_body">Link a meter in Monitoring to see its readings.</string>
+    <string name="dashboard_open_monitoring">Go to Monitoring</string>
+    <string name="value_unavailable">Not available</string>
+
+    <!-- Alerts (Figma M14, M15, M16; web: AlertsView.vue) -->
+    <string name="alerts_tab_active">Active</string>
+    <string name="alerts_tab_acknowledged">Acknowledged</string>
+    <string name="alerts_tab_resolved">Resolved</string>
+    <plurals name="alerts_active_summary">
+        <item quantity="one">%1$d active alert · sorted by severity</item>
+        <item quantity="other">%1$d active alerts · sorted by severity</item>
+    </plurals>
+    <string name="alerts_acknowledged_hint">Deal with the situation and then mark it as resolved.</string>
+    <string name="alerts_resolved_hint">History of the last 7 days</string>
+    <string name="alerts_empty_active">You have no active alerts.</string>
+    <string name="alerts_empty_acknowledged">You have no acknowledged alerts.</string>
+    <string name="alerts_empty_resolved">There are no resolved alerts in the last 7 days.</string>
+    <string name="alert_untitled">Alert</string>
+    <string name="alert_type_threshold">Daily limit</string>
+    <string name="alert_type_demand">Demand</string>
+    <string name="alert_type_anomaly">Anomaly</string>
+    <string name="alert_type_inactivity">Inactivity</string>
+    <string name="alert_severity_high">Critical</string>
+    <string name="alert_severity_medium">Medium</string>
+    <string name="alert_severity_low">Low</string>
+    <string name="alert_status_acknowledged">Acknowledged</string>
+    <string name="alert_status_resolved">Resolved</string>
+    <string name="alert_acknowledge">Acknowledge</string>
+    <string name="alert_mark_resolved">Mark as resolved</string>
+    <string name="alert_view_site">View site</string>
+    <string name="alert_resolved_message">Alert marked as resolved.</string>
+    <string name="alert_undo">Undo</string>
+    <string name="alert_action_failed">The alert could not be updated. Try again.</string>
+    <string name="alert_resolved_at">Resolved %1$s</string>
+    <string name="alert_time_now">just now</string>
+    <string name="alert_time_minutes">%1$d min ago</string>
+    <string name="alert_time_hours">%1$d h ago</string>
+    <string name="alert_time_days">%1$d d ago</string>
+    <string name="alert_time_today">today %1$s</string>
+    <string name="alert_time_yesterday">yesterday %1$s</string>
+    <!-- Consumption detail (Figma M13) -->
+    <string name="consumption_period_today">Today</string>
+    <string name="consumption_period_week">7 days</string>
+    <string name="consumption_period_month">30 days</string>
+    <string name="consumption_card_energy">Consumption</string>
+    <string name="consumption_card_cost">Cost</string>
+    <string name="consumption_card_peak">Max. demand</string>
+    <string name="consumption_caption_today">today</string>
+    <string name="consumption_caption_week">7 days</string>
+    <string name="consumption_caption_month">30 days</string>
+    <string name="unit_kwh">kWh</string>
+    <string name="unit_kw">kW</string>
+    <string name="consumption_chart_power">Power by hour</string>
+    <string name="consumption_chart_energy">Consumption by day</string>
+    <string name="consumption_chart_description">%1$s, in %2$s</string>
+    <string name="consumption_today">Today</string>
+    <string name="consumption_recent">Recent readings</string>
+    <string name="consumption_empty">There are no readings from this device in the period.</string>
+    <plurals name="alerts_badge_description">
+        <item quantity="one">%1$d active alert</item>
+        <item quantity="other">%1$d active alerts</item>
+    </plurals>
+    <!-- Analytics (Figma M17, M18, M19) -->
+    <string name="analytics_tab_recommendations">Recommendations</string>
+    <string name="analytics_tab_top">Top consumers</string>
+    <string name="analytics_forecast_title">Estimated bill for %1$s</string>
+    <string name="analytics_forecast_title_none">Estimated bill</string>
+    <string name="analytics_forecast_caption">Projection to the end of the month with your current consumption</string>
+    <string name="analytics_forecast_empty">Measured consumption for the period is needed to project it.</string>
+    <string name="analytics_saving_up_to">You can save up to %1$s per month</string>
+    <string name="analytics_recs_title">Recommendations</string>
+    <plurals name="analytics_recs_pending">
+        <item quantity="one">%1$d pending</item>
+        <item quantity="other">%1$d pending</item>
+    </plurals>
+    <string name="analytics_saving_per_month">Saving %1$s / month</string>
+    <string name="analytics_apply">Apply</string>
+    <string name="analytics_applied">Applied</string>
+    <string name="analytics_recs_empty">There are no recommendations yet.</string>
+    <string name="analytics_recs_empty_hint">They come from measured consumption: after a few days of readings they start to appear.</string>
+    <string name="analytics_applied_message">Recommendation applied.</string>
+    <string name="analytics_action_failed">The recommendation could not be applied. Try again.</string>
+    <string name="analytics_section_error">This section could not be loaded.</string>
+    <string name="analytics_filter">Filter</string>
+    <string name="analytics_period_week">Last 7 days</string>
+    <string name="analytics_period_month">Last 30 days</string>
+    <string name="analytics_period_quarter">Last 90 days</string>
+    <plurals name="analytics_sites_count">
+        <item quantity="one">%1$d site</item>
+        <item quantity="other">%1$d sites</item>
+    </plurals>
+    <string name="analytics_period_summary">%1$s · %2$s</string>
+    <string name="analytics_compare_title">Comparison between sites</string>
+    <string name="analytics_compare_note">Energy cost, without power charge or IGV.</string>
+    <string name="analytics_compare_need_two">You need at least two sites.</string>
+    <string name="analytics_compare_need_two_hint">The comparison appears when your organization has more than one establishment.</string>
+    <string name="analytics_change_vs_previous">%1$s vs. previous period</string>
+    <string name="analytics_ranking_title">Top consumers</string>
+    <string name="analytics_ranking_empty">No devices to rank.</string>
+    <string name="analytics_ranking_empty_hint">The ranking compares devices; the split by zone is in Monitoring.</string>
+    <string name="analytics_ranking_unnamed">Device</string>
+    <string name="analytics_locked_title">Advanced analytics</string>
+    <string name="analytics_locked_body">Personalized recommendations and the bill projection are available from the Business plan.</string>
+    <string name="analytics_locked_cta">Upgrade to the Business plan</string>
+    <!-- Subscription (Figma M24) -->
+    <string name="subscription_current_plan">Current plan</string>
+    <string name="subscription_none">You have no active subscription.</string>
+    <string name="subscription_status_active">Active</string>
+    <string name="subscription_status_trial">Free trial</string>
+    <string name="subscription_status_canceled">Canceled</string>
+    <string name="subscription_status_past_due">Payment pending</string>
+    <string name="subscription_free">Free</string>
+    <string name="subscription_price_month">%1$s per month</string>
+    <string name="subscription_price_year">%1$s per year</string>
+    <plurals name="subscription_sites_up_to">
+        <item quantity="one">up to %1$d site</item>
+        <item quantity="other">up to %1$d sites</item>
+    </plurals>
+    <string name="subscription_sites_unlimited">unlimited sites</string>
+    <string name="subscription_sites_used">Sites used</string>
+    <string name="subscription_sites_used_of">%1$d of %2$d</string>
+    <string name="subscription_next_charge">Next charge: %1$s</string>
+    <string name="subscription_change_title">Change plan</string>
+    <string name="subscription_recommended">Recommended</string>
+    <string name="subscription_change_to">Switch to %1$s</string>
+    <string name="subscription_upgrade">Upgrade plan</string>
+    <string name="subscription_plan_changed">Plan updated.</string>
+    <string name="subscription_action_failed">The plan could not be changed. Try again.</string>
+    <string name="payment_title">Subscribe to %1$s</string>
+    <string name="payment_simulated_title">Simulated payment: no real money is charged.</string>
+    <string name="payment_simulated_body">Do not use a real card. To test: 4242 4242 4242 4242 is approved, 4000 0000 0000 0002 is declined. Any future expiry and CVC.</string>
+    <string name="payment_card_number">Card number</string>
+    <string name="payment_expiry">Expiry (MM/YY)</string>
+    <string name="payment_pay">Pay %1$s</string>
+    <string name="payment_cancel">Cancel</string>
+    <string name="payment_error_number">Enter the full card number.</string>
+    <string name="payment_error_expiry">Expiry must be MM/YY.</string>
+    <string name="payment_error_cvc">The CVC has 3 or 4 digits.</string>
+    <string name="payment_error_invalid">The card is not valid or has expired.</string>
+    <string name="payment_error_declined">The card was declined.</string>
+    <string name="payment_error_funds">Insufficient funds.</string>
+    <string name="payment_error_failed">The payment could not be processed. Try again.</string>
+    <string name="feature_basic_dashboard">Site consumption monitoring</string>
+    <string name="feature_consumption_alerts">Consumption alerts</string>
+    <plurals name="feature_sites_limit">
+        <item quantity="one">%1$d site included</item>
+        <item quantity="other">%1$d sites included</item>
+    </plurals>
+    <string name="feature_sites_unlimited">Unlimited sites</string>
+    <string name="feature_meters_per_site">Up to %1$d devices per site</string>
+    <string name="feature_meters_unlimited">Unlimited devices per site</string>
+    <string name="feature_zone_analytics">Consumption broken down by zone</string>
+    <string name="feature_demand_alerts">Demand warning before exceeding the contracted power</string>
+    <string name="feature_peak_hour_reports">Peak-hour consumption reports</string>
+    <string name="feature_basic_included">Everything in Starter</string>
+    <string name="feature_business_included">Everything in Business</string>
+    <string name="feature_site_benchmarking">Comparison across all your sites</string>
+    <string name="feature_tariff_optimization">Tariff category analysis</string>
+    <string name="feature_priority_support">Priority support</string>
+    <!-- Reports (Figma M20, M21, M22) -->
+    <string name="reports_title">Monthly energy report</string>
+    <string name="reports_description">Includes consumption, maximum demand, cost in soles and alerts of all your devices. Ready to present to management.</string>
+    <string name="reports_period_label">Period</string>
+    <string name="reports_period_this_month">This month · %1$s</string>
+    <string name="reports_period_last_month">Last month · %1$s</string>
+    <string name="reports_period_last_three">Last 3 months</string>
+    <string name="reports_period_custom">Custom range…</string>
+    <string name="reports_includes_title">The report includes</string>
+    <string name="reports_includes_consumption">Consumption and cost by site</string>
+    <string name="reports_includes_demand">Maximum demand vs. contracted power</string>
+    <string name="reports_includes_alerts">Alerts handled and response times</string>
+    <string name="reports_includes_savings">Recommendations applied and savings achieved</string>
+    <string name="reports_download">Download PDF</string>
+    <string name="reports_dates_title">Choose the dates</string>
+    <string name="reports_dates_confirm">OK</string>
+    <string name="reports_dates_cancel">Cancel</string>
+    <string name="reports_locked_title">Monthly reports</string>
+    <string name="reports_locked_body">PDF report generation is available from the Business plan.</string>
+    <string name="report_preview_title">Preview</string>
+    <string name="report_saved">PDF saved to Downloads.</string>
+    <string name="report_save_failed">The PDF could not be saved. Try again.</string>
+    <string name="report_share">Share</string>
+    <string name="report_download_again">Download again</string>
+    <string name="report_pdf_title">SEMS · Energy report</string>
+    <string name="report_subtitle">%1$s · %2$s</string>
+    <string name="report_page">%1$d / %2$d</string>
+    <string name="report_kpi_consumption">Consumption</string>
+    <string name="report_kpi_cost">Cost</string>
+    <string name="report_kpi_demand">Max. demand</string>
+    <string name="report_col_site">Site</string>
+    <string name="report_col_kwh">kWh</string>
+    <string name="report_col_soles">Soles</string>
+    <string name="report_total">Total</string>
+    <string name="report_note_cost">Energy cost: it does not include the power charge or IGV.</string>
+    <plurals name="report_alerts_attended">
+        <item quantity="one">%1$d alert handled</item>
+        <item quantity="other">%1$d alerts handled</item>
+    </plurals>
+    <string name="report_alerts_response">average response time %1$s</string>
+    <string name="report_saving">Savings from applied recommendations: %1$s</string>
+    <string name="report_footer">Generated on %1$s · Energix</string>
+    <string name="report_demand_title">Maximum demand vs. contracted power</string>
+    <string name="report_col_peak">Max. demand</string>
+    <string name="report_col_contracted">Contracted</string>
+    <string name="report_col_use">Use</string>
+    <string name="report_no_readings">There are no readings in this period.</string>
+    <!-- Settings (Figma M25) -->
+    <string name="settings_edit_profile">Edit profile</string>
+    <string name="settings_notifications">Notifications</string>
+    <string name="settings_email">Email</string>
+    <string name="settings_email_hint">Alert notices to your email</string>
+    <string name="settings_email_failed">It could not be saved. Try again.</string>
+    <string name="settings_preferences">Preferences</string>
+    <string name="settings_language">Language</string>
+    <string name="settings_language_english">English</string>
+    <string name="settings_language_spanish">Español</string>
+    <string name="settings_theme">Theme</string>
+    <string name="settings_theme_system">System default</string>
+    <string name="settings_theme_light">Light</string>
+    <string name="settings_theme_dark">Dark</string>
+    <string name="settings_close">Close</string>
+    <string name="settings_more_sems">More from SEMS</string>
+    <string name="settings_web_app">Web app</string>
+    <string name="settings_web_app_hint">Reports, plans and full analytics in the browser</string>
+    <string name="settings_landing">SEMS website</string>
+    <string name="settings_landing_hint">Plans, terms and the latest app version</string>
+    <string name="settings_logout">Sign out</string>
+    <string name="settings_role_admin">Administrator</string>
+    <string name="settings_role_staff">Establishment staff</string>
+    <string name="settings_name">Display name</string>
+    <string name="settings_name_required">Enter your name.</string>
+    <string name="settings_email_label">Email</string>
+    <string name="settings_email_fixed">The email cannot be changed here.</string>
+    <string name="settings_segment">Segment</string>
+    <string name="settings_segment_hint">Tailors the recommendations to your profile.</string>
+    <string name="settings_segment_chain">Retail chain</string>
+    <string name="settings_segment_chain_desc">Runs operations or maintenance across several sites.</string>
+    <string name="settings_segment_independent">Independent establishment</string>
+    <string name="settings_segment_independent_desc">Owns or manages a single site.</string>
+    <string name="settings_save">Save changes</string>
+</resources>
