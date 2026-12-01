@@ -415,7 +415,10 @@
     <string name="monitoring_days">%1$d days</string>
     <string name="monitoring_zone_empty">There is no measured consumption in this period.</string>
     <string name="monitoring_period_total">Consumption of the period: %1$s</string>
-    <string name="monitoring_meter_count">%1$d meters</string>
+    <plurals name="monitoring_meter_count">
+        <item quantity="one">%1$d meter</item>
+        <item quantity="other">%1$d meters</item>
+    </plurals>
     <string name="monitoring_equipment_with_readings">Devices with attributed readings</string>
     <string name="monitoring_equipment_explanation">Devices that have readings of their own appear here.</string>
     <string name="monitoring_equipment_empty">There are no readings of devices of their own at this site yet.</string>
@@ -429,6 +432,13 @@
     <string name="dashboard_energy_change">%1$s vs. the previous 30 days</string>
     <string name="dashboard_card_demand">Maximum demand</string>
     <string name="dashboard_demand_share">%1$s %% of %2$s</string>
+    <string name="dashboard_card_extra_spend">Extra spend this fortnight</string>
+    <string name="dashboard_spend_more">%1$s %% more than the previous fortnight</string>
+    <string name="dashboard_spend_less">%1$s %% less than the previous fortnight</string>
+    <string name="dashboard_saving_help">Compares what you spent in the last 15 days with the 15 before. A negative saving means you spent more: check which device went up in Monitoring.</string>
+    <string name="dashboard_demand_help">Contracted power is the most your supply can draw at once; it is on your bill. The power charge is billed every month on the highest peak, even if it lasted a few minutes, and anything above the contracted power is charged at a penalty rate.</string>
+    <string name="dashboard_help_open">What does %1$s mean?</string>
+    <string name="dashboard_help_close">Got it</string>
     <string name="dashboard_card_saving">Fortnight saving</string>
     <string name="dashboard_saving_vs">%1$s vs. the previous fortnight</string>
     <string name="dashboard_saving_none">No history to compare yet</string>
@@ -458,6 +468,10 @@
     <string name="alerts_empty_acknowledged">You have no acknowledged alerts.</string>
     <string name="alerts_empty_resolved">There are no resolved alerts in the last 7 days.</string>
     <string name="alert_untitled">Alert</string>
+    <string name="alert_type_threshold">Daily limit</string>
+    <string name="alert_type_demand">Demand</string>
+    <string name="alert_type_anomaly">Anomaly</string>
+    <string name="alert_type_inactivity">Inactivity</string>
     <string name="alert_severity_high">Critical</string>
     <string name="alert_severity_medium">Medium</string>
     <string name="alert_severity_low">Low</string>
@@ -585,8 +599,8 @@
         <item quantity="other">%1$d sites included</item>
     </plurals>
     <string name="feature_sites_unlimited">Unlimited sites</string>
-    <string name="feature_meters_per_site">%1$d meters per site</string>
-    <string name="feature_meters_unlimited">Unlimited meters per site</string>
+    <string name="feature_meters_per_site">Up to %1$d devices per site</string>
+    <string name="feature_meters_unlimited">Unlimited devices per site</string>
     <string name="feature_zone_analytics">Consumption broken down by zone</string>
     <string name="feature_demand_alerts">Demand warning before exceeding the contracted power</string>
     <string name="feature_peak_hour_reports">Peak-hour consumption reports</string>
@@ -657,6 +671,11 @@
     <string name="settings_theme_light">Light</string>
     <string name="settings_theme_dark">Dark</string>
     <string name="settings_close">Close</string>
+    <string name="settings_more_sems">More from SEMS</string>
+    <string name="settings_web_app">Web app</string>
+    <string name="settings_web_app_hint">Reports, plans and full analytics in the browser</string>
+    <string name="settings_landing">SEMS website</string>
+    <string name="settings_landing_hint">Plans, terms and the latest app version</string>
     <string name="settings_logout">Sign out</string>
     <string name="settings_role_admin">Administrator</string>
     <string name="settings_role_staff">Establishment staff</string>

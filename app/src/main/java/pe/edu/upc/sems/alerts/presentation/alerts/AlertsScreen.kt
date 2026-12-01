@@ -185,7 +185,9 @@ private fun AlertCard(
                         text = alert.title.ifBlank { alert.message }.ifBlank { stringResource(R.string.alert_untitled) },
                         style = MaterialTheme.typography.titleMedium,
                     )
-                    val place = listOfNotNull(item.deviceName, item.siteName).joinToString(" · ")
+                    // El tipo va primero: es lo que dice si el aviso es por un equipo o por el local entero.
+                    val place = listOfNotNull(stringResource(alert.type.label()), item.deviceName, item.siteName)
+                        .joinToString(" · ")
                     if (place.isNotEmpty()) {
                         Text(
                             text = place,
@@ -301,6 +303,13 @@ private fun Badge(text: String, container: Color, content: Color) {
             modifier = Modifier.padding(horizontal = SemsSpacing.sm, vertical = SemsSpacing.xs),
         )
     }
+}
+
+private fun pe.edu.upc.sems.alerts.domain.model.AlertType.label(): Int = when (this) {
+    pe.edu.upc.sems.alerts.domain.model.AlertType.THRESHOLD -> R.string.alert_type_threshold
+    pe.edu.upc.sems.alerts.domain.model.AlertType.DEMAND -> R.string.alert_type_demand
+    pe.edu.upc.sems.alerts.domain.model.AlertType.ANOMALY -> R.string.alert_type_anomaly
+    pe.edu.upc.sems.alerts.domain.model.AlertType.INACTIVITY -> R.string.alert_type_inactivity
 }
 
 private fun AlertFilter.label(): Int = when (this) {

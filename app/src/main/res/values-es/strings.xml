@@ -418,7 +418,10 @@
     <string name="monitoring_days">%1$d días</string>
     <string name="monitoring_zone_empty">No hay consumo medido en este período.</string>
     <string name="monitoring_period_total">Consumo del período: %1$s</string>
-    <string name="monitoring_meter_count">%1$d medidores</string>
+    <plurals name="monitoring_meter_count">
+        <item quantity="one">%1$d medidor</item>
+        <item quantity="other">%1$d medidores</item>
+    </plurals>
     <string name="monitoring_equipment_with_readings">Equipos con lecturas atribuidas</string>
     <string name="monitoring_equipment_explanation">Aquí aparecen los equipos que cuentan con lecturas propias.</string>
     <string name="monitoring_equipment_empty">Aún no hay lecturas propias de equipos en este local.</string>
@@ -432,6 +435,13 @@
     <string name="dashboard_energy_change">%1$s vs. 30 días anteriores</string>
     <string name="dashboard_card_demand">Demanda máxima</string>
     <string name="dashboard_demand_share">%1$s %% de %2$s</string>
+    <string name="dashboard_card_extra_spend">Gasto extra de la quincena</string>
+    <string name="dashboard_spend_more">%1$s %% más que la quincena anterior</string>
+    <string name="dashboard_spend_less">%1$s %% menos que la quincena anterior</string>
+    <string name="dashboard_saving_help">Compara lo gastado en los últimos 15 días con los 15 anteriores. Un ahorro negativo significa que gastaste más: revisa en Monitoreo qué equipo subió.</string>
+    <string name="dashboard_demand_help">La potencia contratada es lo máximo que tu suministro puede pedir a la vez; figura en tu recibo. El cargo por potencia se cobra cada mes según el pico más alto, aunque haya durado unos minutos, y lo que pase de lo contratado se cobra a precio de penalización.</string>
+    <string name="dashboard_help_open">¿Qué significa %1$s?</string>
+    <string name="dashboard_help_close">Entendido</string>
     <string name="dashboard_card_saving">Ahorro de la quincena</string>
     <string name="dashboard_saving_vs">%1$s vs. la quincena anterior</string>
     <string name="dashboard_saving_none">Aún sin histórico para comparar</string>
@@ -462,6 +472,10 @@
     <string name="alerts_empty_acknowledged">No tienes alertas reconocidas.</string>
     <string name="alerts_empty_resolved">No hay alertas resueltas en los últimos 7 días.</string>
     <string name="alert_untitled">Alerta</string>
+    <string name="alert_type_threshold">Límite diario</string>
+    <string name="alert_type_demand">Demanda</string>
+    <string name="alert_type_anomaly">Anomalía</string>
+    <string name="alert_type_inactivity">Inactividad</string>
     <string name="alert_severity_high">Crítica</string>
     <string name="alert_severity_medium">Media</string>
     <string name="alert_severity_low">Baja</string>
@@ -594,8 +608,8 @@
         <item quantity="other">%1$d locales incluidos</item>
     </plurals>
     <string name="feature_sites_unlimited">Locales ilimitados</string>
-    <string name="feature_meters_per_site">%1$d medidores por local</string>
-    <string name="feature_meters_unlimited">Medidores ilimitados por local</string>
+    <string name="feature_meters_per_site">Hasta %1$d equipos por local</string>
+    <string name="feature_meters_unlimited">Equipos ilimitados por local</string>
     <string name="feature_zone_analytics">Consumo desglosado por zona</string>
     <string name="feature_demand_alerts">Aviso de demanda antes de superar la potencia contratada</string>
     <string name="feature_peak_hour_reports">Reportes de consumo en hora punta</string>
@@ -667,6 +681,11 @@
     <string name="settings_theme_light">Claro</string>
     <string name="settings_theme_dark">Oscuro</string>
     <string name="settings_close">Cerrar</string>
+    <string name="settings_more_sems">Más de SEMS</string>
+    <string name="settings_web_app">Aplicación web</string>
+    <string name="settings_web_app_hint">Reportes, planes y analítica completa en el navegador</string>
+    <string name="settings_landing">Sitio de SEMS</string>
+    <string name="settings_landing_hint">Planes, términos y la última versión de la app</string>
     <string name="settings_logout">Cerrar sesión</string>
     <string name="settings_role_admin">Administrador</string>
     <string name="settings_role_staff">Personal del establecimiento</string>

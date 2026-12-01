@@ -32,7 +32,8 @@ enum class AlertSeverity(val rank: Int) {
     companion object {
         fun from(raw: String?): AlertSeverity = when (raw?.trim()?.lowercase()) {
             "critical", "high" -> HIGH
-            "low" -> LOW
+            // El aviso de demanda usa critical/warning/info: info es el nivel mas bajo, no uno intermedio.
+            "low", "info" -> LOW
             else -> MEDIUM // like the web app, anything unknown is medium
         }
     }
@@ -40,12 +41,15 @@ enum class AlertSeverity(val rank: Int) {
 
 /** Kind of alert, grouped like the web app does. */
 enum class AlertType {
-    THRESHOLD, ANOMALY, INACTIVITY;
+    THRESHOLD, DEMAND, ANOMALY, INACTIVITY;
 
     companion object {
         fun from(raw: String?): AlertType {
             val value = raw.orEmpty().lowercase()
             return when {
+                // El aviso de demanda caia en "umbral" y se confundia con el limite diario de un equipo,
+                // cuando es el que avisa del cargo por potencia del local.
+                "demand" in value -> DEMAND
                 "anomaly" in value -> ANOMALY
                 "inactiv" in value -> INACTIVITY
                 else -> THRESHOLD

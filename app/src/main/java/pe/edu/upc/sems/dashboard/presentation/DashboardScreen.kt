@@ -13,7 +13,9 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedCard
@@ -22,6 +24,9 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -159,13 +164,21 @@ private fun FigureCards(content: DashboardContent) {
                 // Error colors are only for exceeding the contracted power.
                 chipContainer = if (demandShare != null && demandShare > 100.0) colors.errorContainer else null,
                 chipContent = if (demandShare != null && demandShare > 100.0) colors.onErrorContainer else null,
+                // En las entrevistas nadie sabia que es la potencia contratada ni por que se cobra aparte (H-04).
+                help = stringResource(R.string.dashboard_demand_help),
                 modifier = Modifier.weight(1f),
             )
+            // Un ahorro negativo se leia como un error de la app (H-01): se dice que se gasto mas.
+            val gastoMayor = saving != null && saving.amountSoles < 0.0
             FigureCard(
-                label = stringResource(R.string.dashboard_card_saving),
-                value = saving?.let { signedSoles(it.amountSoles) } ?: "—",
-                chip = saving?.let { stringResource(R.string.dashboard_saving_vs, signedPercent(it.percent)) }
-                    ?: stringResource(R.string.dashboard_saving_none),
+                label = stringResource(if (gastoMayor) R.string.dashboard_card_extra_spend else R.string.dashboard_card_saving),
+                value = saving?.let { Formatters.soles(abs(it.amountSoles)) } ?: "—",
+                chip = when {
+                    saving == null -> stringResource(R.string.dashboard_saving_none)
+                    gastoMayor -> stringResource(R.string.dashboard_spend_more, Formatters.quantity(abs(saving.percent), 1))
+                    else -> stringResource(R.string.dashboard_spend_less, Formatters.quantity(abs(saving.percent), 1))
+                },
+                help = stringResource(R.string.dashboard_saving_help),
                 chipContainer = if (saving != null && saving.amountSoles > 0.0) colors.tertiaryContainer else null,
                 chipContent = if (saving != null && saving.amountSoles > 0.0) colors.onTertiaryContainer else null,
                 modifier = Modifier.weight(1f),
@@ -182,10 +195,29 @@ private fun FigureCard(
     modifier: Modifier = Modifier,
     chipContainer: Color? = null,
     chipContent: Color? = null,
+    help: String? = null,
 ) {
+    var ayuda by remember { mutableStateOf(false) }
     OutlinedCard(shape = MaterialTheme.shapes.large, modifier = modifier) {
         Column(Modifier.padding(SemsSpacing.md), verticalArrangement = Arrangement.spacedBy(SemsSpacing.xs)) {
-            Text(label, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    label,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.weight(1f),
+                )
+                if (help != null) {
+                    IconButton(onClick = { ayuda = true }, modifier = Modifier.size(24.dp)) {
+                        Icon(
+                            painterResource(R.drawable.ic_info),
+                            contentDescription = stringResource(R.string.dashboard_help_open, label),
+                            modifier = Modifier.size(18.dp),
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                }
+            }
             Text(value, style = MaterialTheme.typography.headlineSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Surface(
                 shape = CircleShape,
@@ -199,6 +231,14 @@ private fun FigureCard(
                 )
             }
         }
+    }
+    if (ayuda && help != null) {
+        AlertDialog(
+            onDismissRequest = { ayuda = false },
+            title = { Text(label) },
+            text = { Text(help) },
+            confirmButton = { TextButton(onClick = { ayuda = false }) { Text(stringResource(R.string.dashboard_help_close)) } },
+        )
     }
 }
 

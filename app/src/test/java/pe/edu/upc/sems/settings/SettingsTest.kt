@@ -172,21 +172,21 @@ class SettingsTest {
     }
 
     @Test
-    fun `English is the default language and the chosen one is saved`() = runTest(mainRule.dispatcher) {
+    fun `Spanish is the default language and the chosen one is saved`() = runTest(mainRule.dispatcher) {
         val viewModel = settings()
-        assertEquals(pe.edu.upc.sems.settings.domain.AppLanguage.ENGLISH, viewModel.uiState.value.language)
-
-        viewModel.onLanguageChange(pe.edu.upc.sems.settings.domain.AppLanguage.SPANISH)
-
-        assertEquals(pe.edu.upc.sems.settings.domain.AppLanguage.SPANISH, languages.language)
         assertEquals(pe.edu.upc.sems.settings.domain.AppLanguage.SPANISH, viewModel.uiState.value.language)
+
+        viewModel.onLanguageChange(pe.edu.upc.sems.settings.domain.AppLanguage.ENGLISH)
+
+        assertEquals(pe.edu.upc.sems.settings.domain.AppLanguage.ENGLISH, languages.language)
+        assertEquals(pe.edu.upc.sems.settings.domain.AppLanguage.ENGLISH, viewModel.uiState.value.language)
     }
 
     @Test
-    fun `a language tag that is not known falls back to English`() {
-        assertEquals(pe.edu.upc.sems.settings.domain.AppLanguage.ENGLISH, pe.edu.upc.sems.settings.domain.AppLanguage.fromTag(null))
-        assertEquals(pe.edu.upc.sems.settings.domain.AppLanguage.ENGLISH, pe.edu.upc.sems.settings.domain.AppLanguage.fromTag("fr"))
-        assertEquals(pe.edu.upc.sems.settings.domain.AppLanguage.SPANISH, pe.edu.upc.sems.settings.domain.AppLanguage.fromTag("es"))
+    fun `a language tag that is not known falls back to Spanish`() {
+        assertEquals(pe.edu.upc.sems.settings.domain.AppLanguage.SPANISH, pe.edu.upc.sems.settings.domain.AppLanguage.fromTag(null))
+        assertEquals(pe.edu.upc.sems.settings.domain.AppLanguage.SPANISH, pe.edu.upc.sems.settings.domain.AppLanguage.fromTag("fr"))
+        assertEquals(pe.edu.upc.sems.settings.domain.AppLanguage.ENGLISH, pe.edu.upc.sems.settings.domain.AppLanguage.fromTag("en"))
     }
 
     @Test

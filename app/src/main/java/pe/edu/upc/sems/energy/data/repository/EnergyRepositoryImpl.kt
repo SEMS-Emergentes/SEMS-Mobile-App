@@ -24,7 +24,7 @@ class EnergyRepositoryImpl @Inject constructor(
 ) : EnergyRepository {
 
     override suspend fun listDeviceConsumptions(userId: String): ApiResult<List<DeviceConsumption>> =
-        safeApiCall { service.listDeviceConsumptions(userId) }.map { list -> list.map { it.toDomain() } }
+        safeApiCall { service.listDeviceConsumptions(userId) }.map { list -> list.mapNotNull { it.toDomain() } }
 
     override suspend fun listMeters(userId: String): ApiResult<List<EnergyMeter>> =
         safeApiCall { service.listMeters(userId) }.map { list -> list.map { it.toDomain() } }

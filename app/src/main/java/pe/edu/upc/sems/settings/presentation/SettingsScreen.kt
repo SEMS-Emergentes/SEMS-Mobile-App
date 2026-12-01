@@ -5,6 +5,7 @@ import android.content.Context
 import android.content.ContextWrapper
 import androidx.compose.foundation.clickable
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -120,6 +121,26 @@ fun SettingsScreen(
                 title = stringResource(R.string.settings_theme),
                 value = stringResource(state.themeMode.label()),
                 onClick = { themeDialog = true },
+            )
+        }
+
+        val uriHandler = LocalUriHandler.current
+        Text(
+            stringResource(R.string.settings_more_sems),
+            style = MaterialTheme.typography.titleMedium,
+            modifier = Modifier.padding(top = SemsSpacing.xs),
+        )
+        OutlinedCard(shape = MaterialTheme.shapes.large, modifier = Modifier.fillMaxWidth()) {
+            PreferenceRow(
+                title = stringResource(R.string.settings_web_app),
+                value = stringResource(R.string.settings_web_app_hint),
+                onClick = { uriHandler.openUri(ExternalLinks.WEB_APP) },
+            )
+            HorizontalDivider(Modifier.padding(horizontal = SemsSpacing.md))
+            PreferenceRow(
+                title = stringResource(R.string.settings_landing),
+                value = stringResource(R.string.settings_landing_hint),
+                onClick = { uriHandler.openUri(ExternalLinks.LANDING_PAGE) },
             )
         }
 

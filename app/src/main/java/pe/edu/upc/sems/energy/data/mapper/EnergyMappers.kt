@@ -13,13 +13,14 @@ import pe.edu.upc.sems.energy.data.remote.dto.ZoneShareDto
 import pe.edu.upc.sems.energy.domain.model.SiteZoneConsumption
 import pe.edu.upc.sems.energy.domain.model.ZoneConsumption
 
-fun ConsumptionDto.toDomain() = DeviceConsumption(
-    deviceId = deviceId,
+/** La fila del consumo sin atribuir no es de ningun equipo: se descarta (null) en vez de inventarle uno. */
+fun ConsumptionDto.toDomain(): DeviceConsumption? = deviceId?.let { id -> DeviceConsumption(
+    deviceId = id,
     totalKwh = totalKwh,
     costSoles = costEstimateSoles,
     periodStart = periodStart.toInstantOrNull(),
     periodEnd = periodEnd.toInstantOrNull(),
-)
+) }
 
 private fun String?.toInstantOrNull(): Instant? = this?.let { runCatching { Instant.parse(it) }.getOrNull() }
 

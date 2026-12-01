@@ -11,7 +11,10 @@ import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import pe.edu.upc.sems.alerts.domain.model.Alert
 import pe.edu.upc.sems.alerts.domain.model.AlertStatus
@@ -56,6 +59,18 @@ class DashboardViewModel @Inject constructor(
 ) : ViewModel() {
     private val _uiState = MutableStateFlow<DashboardUiState>(DashboardUiState.Loading)
     val uiState: StateFlow<DashboardUiState> = _uiState.asStateFlow()
+
+    init {
+        // El local se elige solo despues del login, cuando la pantalla ya cargo: sin escuchar el cambio
+        // el Resumen se quedaba pidiendo un local que ya estaba elegido hasta salir y volver a entrar.
+        viewModelScope.launch {
+            sessionManager.session
+                .map { it?.selectedSite?.siteId }
+                .distinctUntilChanged()
+                .drop(1)
+                .collect { refresh() }
+        }
+    }
 
     fun refresh() {
         viewModelScope.launch {
