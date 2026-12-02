@@ -25,6 +25,8 @@ data class MyOrganizationDto(
     @SerialName("organization") val organization: OrganizationDto,
     @SerialName("role") val role: String? = null,
     @SerialName("site_id") val siteId: String? = null,
+    /** Titular de los datos de la organizacion; un miembro invitado consulta con este id. */
+    @SerialName("owner_user_id") val ownerUserId: String? = null,
 )
 
 @Serializable

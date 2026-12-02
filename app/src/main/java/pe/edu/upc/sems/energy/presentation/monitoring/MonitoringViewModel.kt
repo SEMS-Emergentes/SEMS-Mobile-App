@@ -24,6 +24,7 @@ import pe.edu.upc.sems.organizations.presentation.common.FormError
 import pe.edu.upc.sems.organizations.presentation.common.toFormError
 import pe.edu.upc.sems.shared.network.ApiResult
 import pe.edu.upc.sems.shared.session.SessionManager
+import pe.edu.upc.sems.shared.session.dataUserId
 
 data class EquipmentReadingItem(
     val device: Device,
@@ -73,8 +74,8 @@ class MonitoringViewModel @Inject constructor(
             _uiState.value = MonitoringUiState.Loading
             val (zoneResult, deviceResult, consumptionResult) = coroutineScope {
                 val zone = async { energy.siteZoneConsumption(site.siteId, days) }
-                val deviceList = async { devices.listDevices(session.user.userId) }
-                val consumptions = async { energy.listDeviceConsumptions(session.user.userId) }
+                val deviceList = async { devices.listDevices(session.dataUserId) }
+                val consumptions = async { energy.listDeviceConsumptions(session.dataUserId) }
                 Triple(zone.await(), deviceList.await(), consumptions.await())
             }
             val visibleDevices = (deviceResult as? ApiResult.Success)?.data

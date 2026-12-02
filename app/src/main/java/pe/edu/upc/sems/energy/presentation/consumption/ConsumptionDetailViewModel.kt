@@ -21,6 +21,7 @@ import pe.edu.upc.sems.organizations.presentation.common.FormError
 import pe.edu.upc.sems.organizations.presentation.common.toFormError
 import pe.edu.upc.sems.shared.network.ApiResult
 import pe.edu.upc.sems.shared.session.SessionManager
+import pe.edu.upc.sems.shared.session.dataUserId
 
 data class ConsumptionDetailUiState(
     /** First load of the device. Changing the period only sets [isLoadingPeriod]. */
@@ -71,7 +72,7 @@ class ConsumptionDetailViewModel @Inject constructor(
         job?.cancel()
         job = viewModelScope.launch {
             _uiState.update { it.copy(isLoading = true, error = null) }
-            val userId = sessionManager.session.first()?.user?.userId ?: return@launch
+            val userId = sessionManager.session.first()?.dataUserId ?: return@launch
             val device = when (val result = devices.getDevice(id)) {
                 is ApiResult.Success -> result.data
                 is ApiResult.Failure -> {
@@ -101,7 +102,7 @@ class ConsumptionDetailViewModel @Inject constructor(
 
     private suspend fun loadReadings(period: ConsumptionPeriod) {
         val id = deviceId ?: return
-        val userId = sessionManager.session.first()?.user?.userId ?: return
+        val userId = sessionManager.session.first()?.dataUserId ?: return
         _uiState.update { it.copy(isLoadingPeriod = true, periodError = null) }
         val now = Instant.now()
         when (val result = energy.deviceReadingsInRange(userId, id, periodStart(period, now), now)) {

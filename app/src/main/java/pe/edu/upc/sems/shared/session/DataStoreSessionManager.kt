@@ -77,6 +77,7 @@ class DataStoreSessionManager @Inject constructor(
             prefs[Keys.MEMBERSHIP_ORGANIZATION_NAME] = membership.organizationName
             prefs[Keys.MEMBERSHIP_ROLE] = membership.role
             prefs.putOrRemove(Keys.MEMBERSHIP_SITE_ID, membership.siteId)
+            prefs.putOrRemove(Keys.MEMBERSHIP_OWNER_ID, membership.ownerUserId)
             if (prefs[Keys.ORGANIZATION_ID] != null && prefs[Keys.ORGANIZATION_ID] != membership.organizationId) {
                 prefs.removeSelectedSite()
             }
@@ -127,6 +128,7 @@ class DataStoreSessionManager @Inject constructor(
             organizationName = this[Keys.MEMBERSHIP_ORGANIZATION_NAME].orEmpty(),
             role = this[Keys.MEMBERSHIP_ROLE].orEmpty(),
             siteId = this[Keys.MEMBERSHIP_SITE_ID],
+            ownerUserId = this[Keys.MEMBERSHIP_OWNER_ID],
         )
     }
 
@@ -146,6 +148,7 @@ class DataStoreSessionManager @Inject constructor(
         remove(Keys.MEMBERSHIP_ORGANIZATION_NAME)
         remove(Keys.MEMBERSHIP_ROLE)
         remove(Keys.MEMBERSHIP_SITE_ID)
+        remove(Keys.MEMBERSHIP_OWNER_ID)
     }
 
     private fun MutablePreferences.putOrRemove(key: Preferences.Key<String>, value: String?) {
@@ -167,5 +170,6 @@ class DataStoreSessionManager @Inject constructor(
         val MEMBERSHIP_ORGANIZATION_NAME = stringPreferencesKey("membership_organization_name")
         val MEMBERSHIP_ROLE = stringPreferencesKey("membership_role")
         val MEMBERSHIP_SITE_ID = stringPreferencesKey("membership_site_id")
+        val MEMBERSHIP_OWNER_ID = stringPreferencesKey("membership_owner_id")
     }
 }

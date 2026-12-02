@@ -23,6 +23,8 @@ import pe.edu.upc.sems.organizations.presentation.common.FormError
 import pe.edu.upc.sems.organizations.presentation.common.toFormError
 import pe.edu.upc.sems.shared.network.ApiResult
 import pe.edu.upc.sems.shared.session.SessionManager
+import pe.edu.upc.sems.shared.session.canManage
+import pe.edu.upc.sems.shared.session.dataUserId
 import pe.edu.upc.sems.subscriptions.domain.model.PlanTier
 import pe.edu.upc.sems.subscriptions.domain.repository.SubscriptionRepository
 
@@ -53,6 +55,8 @@ data class AnalyticsUiState(
     /** Null when they could not be loaded. */
     val ranking: List<RankingRow>? = null,
     val message: AnalyticsMessage? = null,
+    /** Si puede aplicar recomendaciones; un OPERATOR solo las consulta. */
+    val canManage: Boolean = true,
 )
 
 /** What analytics needs from the plan. Same rule as the web: Business or above. */
@@ -80,7 +84,9 @@ class AnalyticsViewModel @Inject constructor(
     fun refresh() {
         loadJob?.cancel()
         loadJob = viewModelScope.launch {
-            val userId = sessionManager.session.first()?.user?.userId ?: return@launch
+            val session = sessionManager.session.first() ?: return@launch
+            val userId = session.dataUserId
+            _uiState.update { it.copy(canManage = session.canManage) }
             val firstLoad = _uiState.value.recommendations == null && !_uiState.value.locked
             if (firstLoad) _uiState.update { it.copy(isLoading = true, error = null) }
 

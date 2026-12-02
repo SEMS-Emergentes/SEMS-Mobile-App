@@ -17,6 +17,8 @@ data class OrganizationAccess(
     val role: MembershipRole,
     /** Site the membership is tied to; null means the whole organization. */
     val siteId: String?,
+    /** A nombre de quien estan los medidores, lecturas y equipos de la organizacion. */
+    val ownerUserId: String? = null,
 )
 
 data class Site(

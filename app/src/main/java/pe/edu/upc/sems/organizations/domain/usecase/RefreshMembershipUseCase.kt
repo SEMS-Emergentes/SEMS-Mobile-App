@@ -45,5 +45,6 @@ class RefreshMembershipUseCase @Inject constructor(
         organizationName = organization.legalName,
         role = role.name,
         siteId = siteId,
+        ownerUserId = ownerUserId,
     )
 }

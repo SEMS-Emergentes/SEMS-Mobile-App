@@ -14,9 +14,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import java.time.Duration
@@ -35,15 +35,16 @@ import pe.edu.upc.sems.R
 import pe.edu.upc.sems.energy.domain.model.EnergyReading
 import pe.edu.upc.sems.energy.domain.repository.EnergyRepository
 import pe.edu.upc.sems.energy.presentation.consumption.dailyEnergy
-import pe.edu.upc.sems.shared.designsystem.components.BarChart
 import pe.edu.upc.sems.organizations.presentation.common.FormError
 import pe.edu.upc.sems.organizations.presentation.common.FormErrorBanner
 import pe.edu.upc.sems.organizations.presentation.common.FormScaffold
 import pe.edu.upc.sems.organizations.presentation.common.toFormError
 import pe.edu.upc.sems.shared.designsystem.SemsSpacing
+import pe.edu.upc.sems.shared.designsystem.components.BarChart
 import pe.edu.upc.sems.shared.designsystem.components.LoadingScreen
 import pe.edu.upc.sems.shared.network.ApiResult
 import pe.edu.upc.sems.shared.session.SessionManager
+import pe.edu.upc.sems.shared.session.dataUserId
 import pe.edu.upc.sems.shared.util.Formatters
 
 sealed interface MeterHistoryState {
@@ -88,7 +89,7 @@ class MeterHistoryViewModel @Inject constructor(
             }
             val to = Instant.now()
             when (val result = energy.meterReadingHistory(
-                session.user.userId, meterId, to.minus(Duration.ofDays(days.toLong())), to,
+                session.dataUserId, meterId, to.minus(Duration.ofDays(days.toLong())), to,
             )) {
                 is ApiResult.Success -> _state.value = MeterHistoryState.Ready(
                     meter.serial, days, result.data.sortedByDescending { it.measuredAt },

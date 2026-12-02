@@ -27,6 +27,7 @@ import pe.edu.upc.sems.reports.domain.buildReport
 import pe.edu.upc.sems.reports.domain.reportFileName
 import pe.edu.upc.sems.shared.network.ApiResult
 import pe.edu.upc.sems.shared.session.SessionManager
+import pe.edu.upc.sems.shared.session.dataUserId
 
 sealed interface ReportPreviewUiState {
     data object Loading : ReportPreviewUiState
@@ -68,7 +69,7 @@ class ReportPreviewViewModel @Inject constructor(
         loaded = true
         _uiState.value = ReportPreviewUiState.Loading
         viewModelScope.launch {
-            val userId = sessionManager.session.first()?.user?.userId ?: return@launch
+            val userId = sessionManager.session.first()?.dataUserId ?: return@launch
             val range = ReportRange(from, to)
 
             val access = when (val result = organizations.getMyOrganization(userId)) {
