@@ -19,6 +19,7 @@ import pe.edu.upc.sems.reports.domain.ReportRange
 import pe.edu.upc.sems.reports.domain.reportRange
 import pe.edu.upc.sems.shared.network.ApiResult
 import pe.edu.upc.sems.shared.session.SessionManager
+import pe.edu.upc.sems.shared.session.dataUserId
 import pe.edu.upc.sems.subscriptions.domain.model.PlanTier
 import pe.edu.upc.sems.subscriptions.domain.repository.SubscriptionRepository
 
@@ -51,7 +52,7 @@ class ReportsViewModel @Inject constructor(
     /** Called when the screen is shown: the plan may have changed since. */
     fun refresh() {
         viewModelScope.launch {
-            val userId = sessionManager.session.first()?.user?.userId ?: return@launch
+            val userId = sessionManager.session.first()?.dataUserId ?: return@launch
             if (_uiState.value.isLoading) _uiState.update { it.copy(error = null) }
             when (val result = subscriptions.currentTier(userId)) {
                 is ApiResult.Success -> _uiState.update {

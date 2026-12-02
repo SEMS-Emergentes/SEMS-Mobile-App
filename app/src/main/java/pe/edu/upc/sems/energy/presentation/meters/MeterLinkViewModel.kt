@@ -18,6 +18,7 @@ import pe.edu.upc.sems.organizations.presentation.common.FormError
 import pe.edu.upc.sems.organizations.presentation.common.toFormError
 import pe.edu.upc.sems.shared.network.ApiResult
 import pe.edu.upc.sems.shared.session.SessionManager
+import pe.edu.upc.sems.shared.session.dataUserId
 
 data class MeterLinkUiState(
     val serial: String = "",
@@ -138,7 +139,7 @@ class MeterLinkViewModel @Inject constructor(
                 return@launch
             }
             val draft = MeterDraft(payload.serial, state.model.trim().takeIf { it.isNotBlank() } ?: payload.model)
-            when (val result = energy.createMeter(session.user.userId, siteId, state.selectedZoneId, draft)) {
+            when (val result = energy.createMeter(session.dataUserId, siteId, state.selectedZoneId, draft)) {
                 is ApiResult.Success -> _uiState.value = _uiState.value.copy(saving = false, done = true)
                 is ApiResult.Failure -> _uiState.value = _uiState.value.copy(
                     saving = false, submitError = result.error.toFormError(),

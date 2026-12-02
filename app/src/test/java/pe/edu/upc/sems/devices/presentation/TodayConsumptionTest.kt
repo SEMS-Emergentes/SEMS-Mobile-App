@@ -13,8 +13,17 @@ class TodayConsumptionTest {
 
     private val today = LocalDate.of(2026, 11, 3)
 
-    private fun consumption(deviceId: String, kwh: Double, soles: Double, periodEnd: String?) =
-        DeviceConsumption(deviceId, kwh, soles, periodStart = null, periodEnd = periodEnd?.let(Instant::parse))
+    private fun consumption(
+        deviceId: String,
+        kwh: Double,
+        soles: Double,
+        periodEnd: String?,
+        periodStart: String? = periodEnd,
+    ) = DeviceConsumption(
+        deviceId, kwh, soles,
+        periodStart = periodStart?.let(Instant::parse),
+        periodEnd = periodEnd?.let(Instant::parse),
+    )
 
     @Test
     fun `sums what the device consumed on the Lima day`() {
@@ -41,6 +50,14 @@ class TodayConsumptionTest {
             consumption("dev-1", 10.0, 5.0, "2026-11-02T15:00:00Z"),
             consumption("dev-1", 10.0, 5.0, null),
         )
+
+        assertNull(todayConsumption(list, "dev-1", today))
+    }
+
+    @Test
+    fun `a 30-day total that ends today is not today's consumption`() {
+        // Lo que el backend escribe hoy: el acumulado del mes, terminado hoy.
+        val list = listOf(consumption("dev-1", 715.4, 178.7, "2026-11-03T18:00:00Z", "2026-10-04T18:00:00Z"))
 
         assertNull(todayConsumption(list, "dev-1", today))
     }

@@ -31,7 +31,9 @@ class SubscriptionRepositoryImpl @Inject constructor(
             is ApiResult.Success -> result.data
             is ApiResult.Failure -> return@coroutineScope result
         }
-        if (subs.isEmpty()) return@coroutineScope ApiResult.Success(PlanTier.STARTER)
+        // Solo una suscripcion activa da acceso: antes un Business cancelado seguia abriendo Analitica y
+        // Reportes, porque a falta de una activa se tomaba la primera.
+        val active = subs.firstOrNull { it.isActive() } ?: return@coroutineScope ApiResult.Success(PlanTier.STARTER)
 
         // The plan's name tells the level. If the catalog cannot be read we must not guess "Starter" and lock
         // a customer who paid, so the failure is reported instead.
@@ -39,8 +41,7 @@ class SubscriptionRepositoryImpl @Inject constructor(
             is ApiResult.Success -> result.data
             is ApiResult.Failure -> return@coroutineScope result
         }
-        val current = subs.firstOrNull { it.isActive() } ?: subs.first()
-        ApiResult.Success(catalog.firstOrNull { it.id == current.planId }?.tier ?: PlanTier.STARTER)
+        ApiResult.Success(catalog.firstOrNull { it.id == active.planId }?.tier ?: PlanTier.STARTER)
     }
 
     override suspend fun plans(): ApiResult<List<Plan>> =

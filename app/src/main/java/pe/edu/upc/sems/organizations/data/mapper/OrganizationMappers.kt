@@ -42,6 +42,7 @@ fun MyOrganizationDto.toDomain() = OrganizationAccess(
     organization = organization.toDomain(),
     role = MembershipRole.from(role),
     siteId = siteId,
+    ownerUserId = ownerUserId,
 )
 
 fun SiteDto.toDomain() = Site(

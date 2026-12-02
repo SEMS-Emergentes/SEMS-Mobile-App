@@ -22,6 +22,7 @@ import pe.edu.upc.sems.organizations.presentation.common.OrgFieldError
 import pe.edu.upc.sems.organizations.presentation.common.toFormError
 import pe.edu.upc.sems.shared.network.ApiResult
 import pe.edu.upc.sems.shared.session.SessionManager
+import pe.edu.upc.sems.shared.session.dataUserId
 import pe.edu.upc.sems.shared.util.withSlowNotice
 
 /** Create a device, or edit an existing one. */
@@ -202,7 +203,7 @@ class DeviceFormViewModel @Inject constructor(
         )
         _uiState.update { it.copy(isLoading = true, isSlow = false, error = null) }
         viewModelScope.launch {
-            val userId = sessionManager.session.first()?.user?.userId ?: return@launch
+            val userId = sessionManager.session.first()?.dataUserId ?: return@launch
             val result = withSlowNotice(onSlow = { _uiState.update { it.copy(isSlow = true) } }) {
                 when (mode) {
                     DeviceFormMode.Create -> devices.createDevice(userId, draft)

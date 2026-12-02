@@ -73,9 +73,10 @@ private fun DevicesTab(
             )
         }
         is DevicesUiState.Success -> Box(Modifier.fillMaxSize()) {
-            DevicesList(current, onDeviceClick)
+            // El formulario del equipo es de edicion; quien solo consulta no lo abre.
+            DevicesList(current, if (current.canManage) onDeviceClick else { _ -> })
             // FAB: radius 16 dp, Primary Container (design spec).
-            ExtendedFloatingActionButton(
+            if (current.canManage) ExtendedFloatingActionButton(
                 onClick = onNewDevice,
                 icon = { Icon(painterResource(R.drawable.ic_add), contentDescription = null) },
                 text = { Text(stringResource(R.string.devices_add)) },
@@ -194,7 +195,10 @@ private fun DeviceCard(item: DeviceItem, onClick: () -> Unit) {
     }
 }
 
-/** Encendido / Sin señal / Apagado (Figma M07), from the backend status. */
+/**
+ * Activo / Sin senal / Inactivo, con los mismos nombres que la web. "Encendido" prometia que el equipo estaba
+ * prendido, cuando ACTIVE solo dice que esta dado de alta: un equipo recien registrado, sin un dato, lo mostraba.
+ */
 @Composable
 private fun StatusBadge(status: DeviceStatus) {
     val colors = MaterialTheme.colorScheme

@@ -27,6 +27,7 @@ import pe.edu.upc.sems.organizations.presentation.common.FormError
 import pe.edu.upc.sems.organizations.presentation.common.toFormError
 import pe.edu.upc.sems.shared.network.ApiResult
 import pe.edu.upc.sems.shared.session.SessionManager
+import pe.edu.upc.sems.shared.session.dataUserId
 
 data class DashboardContent(
     val siteName: String,
@@ -84,7 +85,7 @@ class DashboardViewModel @Inject constructor(
             if (_uiState.value !is DashboardUiState.Success) _uiState.value = DashboardUiState.Loading
 
             val now = Instant.now()
-            val userId = session.user.userId
+            val userId = session.dataUserId
             val loaded = coroutineScope {
                 val recent = async { energy.siteComparison(site.organizationId, SUMMARY_DAYS) }
                 val doubled = async { energy.siteComparison(site.organizationId, 2 * SUMMARY_DAYS) }

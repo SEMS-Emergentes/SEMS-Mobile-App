@@ -38,7 +38,20 @@ data class SessionMembership(
     val role: String,
     /** Site the membership is tied to; null means the whole organization. */
     val siteId: String?,
+    /** Titular de los datos de la organizacion; null en sesiones guardadas antes de conocerlo. */
+    val ownerUserId: String? = null,
 )
+
+/**
+ * Id con el que se consultan los datos: el del titular de la organizacion. Los medidores, lecturas y
+ * equipos se guardan a su nombre, y un miembro invitado que consultaba con su propio id veia todo vacio.
+ */
+val Session.dataUserId: String
+    get() = membership?.ownerUserId ?: user.userId
+
+/** Si el papel permite modificar (ORG_ADMIN o SUPERVISOR). Sin organizacion aun, es quien la va a crear. */
+val Session.canManage: Boolean
+    get() = membership == null || membership.role == "ORG_ADMIN" || membership.role == "SUPERVISOR"
 
 /** Site chosen in the site selector. The name is cached to always show "which site am I in" right away. */
 data class SelectedSite(

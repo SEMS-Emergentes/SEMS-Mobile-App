@@ -178,6 +178,7 @@ private fun androidx.compose.foundation.lazy.LazyListScope.recommendationsTab(
             RecommendationCard(
                 recommendation = recommendation,
                 busy = recommendation.id in state.busyIds,
+                canApply = state.canManage,
                 onApply = { viewModel.onApply(recommendation.id) },
             )
         }
@@ -236,7 +237,7 @@ private fun ForecastCard(state: AnalyticsUiState) {
 }
 
 @Composable
-private fun RecommendationCard(recommendation: Recommendation, busy: Boolean, onApply: () -> Unit) {
+private fun RecommendationCard(recommendation: Recommendation, busy: Boolean, canApply: Boolean, onApply: () -> Unit) {
     OutlinedCard(shape = MaterialTheme.shapes.large, modifier = Modifier.fillMaxWidth()) {
         Column(Modifier.padding(SemsSpacing.md)) {
             Row(verticalAlignment = Alignment.Top) {
@@ -295,7 +296,7 @@ private fun RecommendationCard(recommendation: Recommendation, busy: Boolean, on
                             modifier = Modifier.padding(horizontal = SemsSpacing.sm, vertical = SemsSpacing.xxs),
                         )
                     }
-                } else {
+                } else if (canApply) {
                     FilledTonalButton(onClick = onApply, enabled = !busy) {
                         if (busy) {
                             CircularProgressIndicator(Modifier.size(16.dp), strokeWidth = 2.dp)

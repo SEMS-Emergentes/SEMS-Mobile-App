@@ -156,6 +156,7 @@ private fun AlertsContent(state: AlertsUiState, viewModel: AlertsViewModel, onVi
                     item = item,
                     now = now,
                     busy = item.alert.id in state.busyIds,
+                    canManage = state.canManage,
                     onViewSite = { item.siteId?.let(onViewSite) },
                     onAcknowledge = { viewModel.onAcknowledge(item.alert.id) },
                     onResolve = { viewModel.onResolve(item.alert.id) },
@@ -170,6 +171,7 @@ private fun AlertCard(
     item: AlertItem,
     now: Instant,
     busy: Boolean,
+    canManage: Boolean,
     onViewSite: () -> Unit,
     onAcknowledge: () -> Unit,
     onResolve: () -> Unit,
@@ -233,7 +235,7 @@ private fun AlertCard(
                         TextButton(onClick = onViewSite) { Text(stringResource(R.string.alert_view_site)) }
                         Spacer(Modifier.width(SemsSpacing.xs))
                     }
-                    Button(
+                    if (canManage) Button(
                         onClick = if (alert.status == AlertStatus.ACTIVE) onAcknowledge else onResolve,
                         enabled = !busy,
                     ) {
