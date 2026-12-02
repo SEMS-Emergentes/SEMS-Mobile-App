@@ -74,9 +74,7 @@ class DashboardTest {
         val readings = listOf(
             reading("2026-11-01T15:00:00Z", cost = 6.0), // last fortnight
             reading("2026-11-03T15:00:00Z", cost = 4.0),
-            reading("2026-10-20T15:00:00Z", cost = 12.0), // fortnight before
-            reading("2026-10-18T15:00:00Z", cost = 8.0),
-        )
+        ) + fortnightBefore(4.0, 4.0, 4.0, 2.0, 2.0, 2.0, 2.0) // 20 before
 
         val saving = fortnightSaving(readings, now)!!
 
@@ -88,13 +86,27 @@ class DashboardTest {
     fun `spending more is a negative saving`() {
         val readings = listOf(
             reading("2026-11-01T15:00:00Z", cost = 15.0),
-            reading("2026-10-20T15:00:00Z", cost = 10.0),
-        )
+        ) + fortnightBefore(1.0, 1.0, 1.0, 1.0, 2.0, 2.0, 2.0) // 10 before
 
         val saving = fortnightSaving(readings, now)!!
 
         assertEquals(-5.0, saving.amountSoles, 1e-9)
         assertEquals(-50.0, saving.percent, 1e-9)
+    }
+
+    /** Una lectura con costo por dia en la quincena anterior a [now], desde el 14 de octubre. */
+    private fun fortnightBefore(vararg costs: Double) =
+        costs.mapIndexed { i, cost -> reading("2026-10-%02dT15:00:00Z".format(14 + i), cost = cost) }
+
+    @Test
+    fun `a stray reading is not a fortnight to compare with`() {
+        // Dos semanas de datos y una lectura suelta pasado el corte decian "19 350 % mas".
+        val readings = listOf(
+            reading("2026-11-01T15:00:00Z", cost = 300.0),
+            reading("2026-10-22T15:00:00Z", cost = 1.5),
+        )
+
+        assertNull(fortnightSaving(readings, now))
     }
 
     @Test

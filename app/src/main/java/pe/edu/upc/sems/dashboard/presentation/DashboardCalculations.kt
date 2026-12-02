@@ -51,6 +51,14 @@ internal fun fortnightSaving(readings: List<EnergyReading>, now: Instant): Savin
     val previous = priced.filter { !it.measuredAt!!.isBefore(start) && it.measuredAt!!.isBefore(cutoff) }
         .map { it.estimatedCostSoles!! }
     if (current.isEmpty() || previous.isEmpty()) return null
+    // Una cuenta con dos semanas de datos tenia una sola lectura suelta en la
+    // quincena anterior, y la tarjeta anunciaba "19 350 % mas". Sin al menos la
+    // mitad de los dias medidos no hay quincena con que comparar.
+    val previousDays = priced
+        .filter { !it.measuredAt!!.isBefore(start) && it.measuredAt!!.isBefore(cutoff) }
+        .map { it.measuredAt!!.atZone(java.time.ZoneId.of("America/Lima")).toLocalDate() }
+        .toSet().size
+    if (previousDays < CHART_DAYS / 2) return null
     val before = previous.sum()
     if (before <= 0.0) return null
     val saved = before - current.sum()

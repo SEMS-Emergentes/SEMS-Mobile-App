@@ -110,7 +110,7 @@ class DevicesListConsumptionTest {
     @Test
     fun `the backend's totals win and the readings are not even asked for`() = runTest(mainRule.dispatcher) {
         energy.deviceConsumptionsResult = ApiResult.Success(
-            listOf(DeviceConsumption("dev-1", 118.0, 52.4, periodStart = null, periodEnd = Instant.now())),
+            listOf(DeviceConsumption("dev-1", 118.0, 52.4, periodStart = Instant.now(), periodEnd = Instant.now())),
         )
         val viewModel = viewModel()
 
