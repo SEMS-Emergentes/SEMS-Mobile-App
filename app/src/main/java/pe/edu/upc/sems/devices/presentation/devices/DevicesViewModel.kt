@@ -61,8 +61,13 @@ internal fun todayConsumption(
     deviceId: String,
     today: LocalDate,
 ): Pair<Double, Double>? {
+    // El backend ya escribe estos totales, pero por ventanas de 30 dias que
+    // terminan hoy. Mirar solo el final hacia pasar el mes entero por "hoy"
+    // (715 kWh hoy en una camara de frio); el periodo tiene que empezar hoy.
     val matching = consumptions.filter { c ->
-        c.deviceId == deviceId && c.periodEnd?.atZone(LIMA)?.toLocalDate() == today
+        c.deviceId == deviceId &&
+            c.periodStart?.atZone(LIMA)?.toLocalDate() == today &&
+            c.periodEnd?.atZone(LIMA)?.toLocalDate() == today
     }
     if (matching.isEmpty()) return null
     return matching.sumOf { it.totalKwh } to matching.sumOf { it.costSoles }
