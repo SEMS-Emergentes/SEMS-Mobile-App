@@ -314,9 +314,9 @@
     <string name="devices_empty">You have no registered devices yet.</string>
     <string name="devices_kwh_today">%1$s today</string>
     <string name="devices_no_reading">—</string>
-    <string name="device_status_on">On</string>
+    <string name="device_status_on">Active</string>
     <string name="device_status_no_signal">No signal</string>
-    <string name="device_status_off">Off</string>
+    <string name="device_status_off">Inactive</string>
     <string name="devices_add">Add device</string>
 
     <!-- Devices: add / edit form (web: DeviceModal.vue). Only fields the backend stores. -->
@@ -423,7 +423,7 @@
     <string name="monitoring_equipment_explanation">Devices that have readings of their own appear here.</string>
     <string name="monitoring_equipment_empty">There are no readings of devices of their own at this site yet.</string>
     <string name="monitoring_reading_error">The reading could not be loaded.</string>
-    <string name="dashboard_select_site">Select a site to see its energy summary.</string>
+    <string name="dashboard_select_site">Once you add your first site, its usage, demand and alerts will show up here.</string>
     <string name="dashboard_consumption">Consumption</string>
     <string name="dashboard_subtitle">Summary of the last 30 days</string>
     <string name="dashboard_card_cost">Energy cost</string>

@@ -194,7 +194,10 @@ private fun DeviceCard(item: DeviceItem, onClick: () -> Unit) {
     }
 }
 
-/** Encendido / Sin señal / Apagado (Figma M07), from the backend status. */
+/**
+ * Activo / Sin senal / Inactivo, con los mismos nombres que la web. "Encendido" prometia que el equipo estaba
+ * prendido, cuando ACTIVE solo dice que esta dado de alta: un equipo recien registrado, sin un dato, lo mostraba.
+ */
 @Composable
 private fun StatusBadge(status: DeviceStatus) {
     val colors = MaterialTheme.colorScheme

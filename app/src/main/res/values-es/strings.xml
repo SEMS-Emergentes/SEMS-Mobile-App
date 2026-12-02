@@ -317,9 +317,9 @@
     <string name="devices_empty">Aún no tienes equipos registrados.</string>
     <string name="devices_kwh_today">%1$s hoy</string>
     <string name="devices_no_reading">—</string>
-    <string name="device_status_on">Encendido</string>
+    <string name="device_status_on">Activo</string>
     <string name="device_status_no_signal">Sin señal</string>
-    <string name="device_status_off">Apagado</string>
+    <string name="device_status_off">Inactivo</string>
     <string name="devices_add">Agregar equipo</string>
 
     <!-- Devices: add / edit form (web: DeviceModal.vue). Only fields the backend stores. -->
@@ -426,7 +426,7 @@
     <string name="monitoring_equipment_explanation">Aquí aparecen los equipos que cuentan con lecturas propias.</string>
     <string name="monitoring_equipment_empty">Aún no hay lecturas propias de equipos en este local.</string>
     <string name="monitoring_reading_error">No se pudo consultar la lectura.</string>
-    <string name="dashboard_select_site">Selecciona un local para ver su resumen energético.</string>
+    <string name="dashboard_select_site">Cuando registres tu primer local, aquí verás su consumo, su demanda y sus alertas.</string>
     <string name="dashboard_consumption">Consumo</string>
     <string name="dashboard_subtitle">Resumen de los últimos 30 días</string>
     <string name="dashboard_card_cost">Costo de energía</string>
