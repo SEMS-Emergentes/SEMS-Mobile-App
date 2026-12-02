@@ -22,6 +22,7 @@ import pe.edu.upc.sems.organizations.presentation.common.FormError
 import pe.edu.upc.sems.organizations.presentation.common.toFormError
 import pe.edu.upc.sems.shared.network.ApiResult
 import pe.edu.upc.sems.shared.session.SessionManager
+import pe.edu.upc.sems.shared.session.canManage
 
 data class MeterItem(
     val meter: EnergyMeter,
@@ -69,8 +70,8 @@ class MetersViewModel @Inject constructor(
 
     fun refresh() = viewModelScope.launch {
         val session = sessions.session.first() ?: return@launch
-        // OpenAPI does not declare role restrictions for meter operations; let the API authorize them.
-        val canManage = true
+        // Un OPERATOR solo consulta: el backend le niega vincular, trasladar o desvincular medidores.
+        val canManage = session.canManage
         if (_uiState.value !is MetersUiState.Success) _uiState.value = MetersUiState.Loading
         val activeSite = session.selectedSite ?: run {
             _uiState.value = MetersUiState.Error(FormError.NOT_FOUND, canManage)

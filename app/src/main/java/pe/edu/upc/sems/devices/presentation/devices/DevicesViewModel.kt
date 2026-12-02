@@ -26,6 +26,8 @@ import pe.edu.upc.sems.organizations.presentation.common.FormError
 import pe.edu.upc.sems.organizations.presentation.common.toFormError
 import pe.edu.upc.sems.shared.network.ApiResult
 import pe.edu.upc.sems.shared.session.SessionManager
+import pe.edu.upc.sems.shared.session.canManage
+import pe.edu.upc.sems.shared.session.dataUserId
 
 /** A device with the names of its site and zone and what it consumed today. */
 data class DeviceItem(
@@ -45,6 +47,8 @@ sealed interface DevicesUiState {
     data class Success(
         val items: List<DeviceItem>,
         val consumptionError: FormError? = null,
+        /** Si puede agregar y editar equipos; un OPERATOR solo los consulta. */
+        val canManage: Boolean = true,
     ) : DevicesUiState {
         val siteCount: Int get() = items.map { it.device.siteId }.distinct().size
     }
@@ -110,7 +114,7 @@ class DevicesViewModel @Inject constructor(
         loadJob?.cancel()
         loadJob = viewModelScope.launch {
             val session = sessionManager.session.first() ?: return@launch
-            val userId = session.user.userId
+            val userId = session.dataUserId
             // Keep the current content while refreshing; only the first load shows the spinner.
             if (_uiState.value !is DevicesUiState.Success) _uiState.value = DevicesUiState.Loading
 
@@ -160,6 +164,7 @@ class DevicesViewModel @Inject constructor(
                     )
                 },
                 consumptionError = consumptionError,
+                canManage = session.canManage,
             )
         }
     }

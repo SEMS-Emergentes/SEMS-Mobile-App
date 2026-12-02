@@ -14,6 +14,7 @@ import pe.edu.upc.sems.alerts.domain.model.AlertStatus
 import pe.edu.upc.sems.alerts.domain.repository.AlertRepository
 import pe.edu.upc.sems.shared.network.ApiResult
 import pe.edu.upc.sems.shared.session.SessionManager
+import pe.edu.upc.sems.shared.session.dataUserId
 
 /** Number of active alerts, shared by the Alerts screen and the badge of the bottom bar. */
 @Singleton
@@ -41,7 +42,7 @@ class AlertBadgeViewModel @Inject constructor(
 
     fun refresh() {
         viewModelScope.launch {
-            val userId = sessionManager.session.first()?.user?.userId ?: return@launch
+            val userId = sessionManager.session.first()?.dataUserId ?: return@launch
             val result = alerts.listAlerts(userId)
             if (result is ApiResult.Success) {
                 activeAlertCount.set(result.data.count { it.status == AlertStatus.ACTIVE })

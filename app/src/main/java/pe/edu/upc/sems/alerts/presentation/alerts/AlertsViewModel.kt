@@ -26,6 +26,8 @@ import pe.edu.upc.sems.organizations.presentation.common.FormError
 import pe.edu.upc.sems.organizations.presentation.common.toFormError
 import pe.edu.upc.sems.shared.network.ApiResult
 import pe.edu.upc.sems.shared.session.SessionManager
+import pe.edu.upc.sems.shared.session.canManage
+import pe.edu.upc.sems.shared.session.dataUserId
 
 /** The three tabs of the screen (M14, M15, M16). */
 enum class AlertFilter(val status: AlertStatus) {
@@ -57,6 +59,8 @@ data class AlertsUiState(
     /** Alerts with a status change in flight: their buttons are disabled. */
     val busyIds: Set<String> = emptySet(),
     val message: AlertMessage? = null,
+    /** Si puede reconocer y resolver; un OPERATOR solo consulta. */
+    val canManage: Boolean = true,
 )
 
 /** Resolved alerts older than this are left out, as in the design ("Historial de los últimos 7 días"). */
@@ -102,7 +106,9 @@ class AlertsViewModel @Inject constructor(
     fun refresh() {
         loadJob?.cancel()
         loadJob = viewModelScope.launch {
-            val userId = sessionManager.session.first()?.user?.userId ?: return@launch
+            val session = sessionManager.session.first() ?: return@launch
+            val userId = session.dataUserId
+            _uiState.update { it.copy(canManage = session.canManage) }
             // Keep the current content while refreshing; only the first load shows the spinner.
             if (_uiState.value.items.isEmpty()) _uiState.update { it.copy(isLoading = true, error = null) }
 
