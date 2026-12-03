@@ -22,6 +22,8 @@ internal const val EMAIL_CHANNEL = "email"
 
 data class SettingsUiState(
     val user: SessionUser? = null,
+    /** MembershipRole in the organization (ORG_ADMIN, SUPERVISOR, OPERATOR); null without one. */
+    val organizationRole: String? = null,
     /** Null until the preference is read (or when it could not be read). */
     val emailEnabled: Boolean? = null,
     val emailSaving: Boolean = false,
@@ -49,7 +51,7 @@ class SettingsViewModel @Inject constructor(
     init {
         _uiState.update { it.copy(language = languages.get()) }
         viewModelScope.launch {
-            sessionManager.session.collect { session -> _uiState.update { it.copy(user = session?.user) } }
+            sessionManager.session.collect { session -> _uiState.update { it.copy(user = session?.user, organizationRole = session?.membership?.role) } }
         }
         viewModelScope.launch {
             appearance.themeMode.collect { mode -> _uiState.update { it.copy(themeMode = mode) } }

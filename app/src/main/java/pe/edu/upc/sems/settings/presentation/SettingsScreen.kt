@@ -75,7 +75,7 @@ fun SettingsScreen(
             .padding(SemsSpacing.md),
         verticalArrangement = Arrangement.spacedBy(SemsSpacing.sm),
     ) {
-        state.user?.let { ProfileCard(it, onEditProfile) }
+        state.user?.let { ProfileCard(it, state.organizationRole, onEditProfile) }
 
         Text(
             stringResource(R.string.settings_notifications),
@@ -183,7 +183,7 @@ fun SettingsScreen(
 }
 
 @Composable
-private fun ProfileCard(user: SessionUser, onEdit: () -> Unit) {
+private fun ProfileCard(user: SessionUser, organizationRole: String?, onEdit: () -> Unit) {
     OutlinedCard(shape = MaterialTheme.shapes.large, modifier = Modifier.fillMaxWidth()) {
         Row(
             modifier = Modifier.fillMaxWidth().padding(SemsSpacing.md),
@@ -201,7 +201,7 @@ private fun ProfileCard(user: SessionUser, onEdit: () -> Unit) {
             Column(Modifier.weight(1f)) {
                 Text(user.fullName?.takeIf { it.isNotBlank() } ?: user.emailAddress, style = MaterialTheme.typography.titleMedium)
                 Text(user.emailAddress, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                roleLabel(user)?.let {
+                roleLabel(user, organizationRole)?.let {
                     Text(it, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
                 }
             }
@@ -312,9 +312,13 @@ internal fun initials(user: SessionUser): String {
     return letters.joinToString("").uppercase()
 }
 
-/** The account role the web shows (IAM role): ADMIN or STAFF. Null for a role the app does not name. */
+// Toda cuenta nueva es STAFF en IAM, así que ese rol no distingue a la dueña de su operador;
+// lo que la persona reconoce es su papel en la organización, igual que en la web.
 @Composable
-private fun roleLabel(user: SessionUser): String? = when {
+private fun roleLabel(user: SessionUser, organizationRole: String?): String? = when {
+    organizationRole == "ORG_ADMIN" -> stringResource(R.string.membership_role_org_admin)
+    organizationRole == "SUPERVISOR" -> stringResource(R.string.membership_role_supervisor)
+    organizationRole == "OPERATOR" -> stringResource(R.string.membership_role_operator)
     "ADMIN" in user.roles -> stringResource(R.string.settings_role_admin)
     "STAFF" in user.roles -> stringResource(R.string.settings_role_staff)
     else -> user.roles.firstOrNull()
