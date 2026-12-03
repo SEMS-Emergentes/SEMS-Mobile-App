@@ -87,12 +87,15 @@ fun DeviceFormScreen(
     }
 
     FormScaffold(title = title, onBack = onBack) {
-        Text(
-            text = stringResource(R.string.device_form_intro),
-            style = MaterialTheme.typography.bodyLarge,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-        Spacer(Modifier.height(SemsSpacing.lg))
+        // La invitación a registrar un equipo confunde cuando el equipo ya existe y solo se edita.
+        if (!state.isEdit) {
+            Text(
+                text = stringResource(R.string.device_form_intro),
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Spacer(Modifier.height(SemsSpacing.lg))
+        }
         state.error?.let { error ->
             FormErrorBanner(
                 error = error,
